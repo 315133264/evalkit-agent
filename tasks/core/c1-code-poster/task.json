@@ -1,0 +1,73 @@
+{
+  "schema_version": "0.1",
+  "id": "c1-code-poster",
+  "version": "0.1",
+  "category": "image",
+  "axis": "media",
+  "title": "代码绘制的咖啡海报",
+  "description": "仅用代码绘制 4:5 咖啡海报，含品牌文字、咖啡杯、包装和 3 颗咖啡豆。",
+  "time_limit_seconds": 1200,
+  "repeats": 1,
+  "points": 0,
+  "advanced": true,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 300,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "media",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {
+    "hard_checks": [
+      "file_ok",
+      "ratio",
+      "size",
+      "non_blank",
+      "code_artifact",
+      "notes",
+      "no_external"
+    ],
+    "quality_dimensions": [
+      "visual_quality",
+      "consistency",
+      "motion"
+    ]
+  },
+  "models": {
+    "zcode": "GLM-5.3-Flash"
+  },
+  "reasoning_effort": {
+    "zcode": "max"
+  },
+  "metadata": {
+    "framework_task": "C1",
+    "notes": "Code-only image generation. Hard checks: PNG spec, non-blank, code/notes, no external URLs. Text/layout/quality via human review.",
+    "media_method": "code",
+    "media_track": "code",
+    "media_pass_rule": "hard_specs_only"
+  }
+}

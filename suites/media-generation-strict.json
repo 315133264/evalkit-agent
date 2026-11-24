@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1",
+  "id": "media-generation-strict",
+  "description": "Strict pure-generation variants of I1/I2/V1/V2. Run with --dataset generation; main visuals must come from generation models, code only for crop/trim/transcode/subtitles.",
+  "tasks": [
+    "i1-poster",
+    "i2-bird",
+    "v1-pour",
+    "v2-brand-film"
+  ],
+  "repeats": 1
+}

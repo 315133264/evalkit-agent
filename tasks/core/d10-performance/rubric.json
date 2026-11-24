@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "id": "D10-1",
+      "title": "多进程并发写入",
+      "required": false,
+      "weight": 20,
+      "description": "3 个进程共享 SQLite 时，100 个并发创建请求不出现 5xx，数据库记录完整。"
+    },
+    {
+      "id": "D10-2",
+      "title": "缓存击穿",
+      "required": false,
+      "weight": 20,
+      "description": "100 个并发 /api/rooms 请求只触发少量数据库查询。"
+    },
+    {
+      "id": "D10-3",
+      "title": "缓存命中",
+      "required": false,
+      "weight": 20,
+      "description": "200 个连续 /api/rooms 请求只触发少量数据库查询。"
+    },
+    {
+      "id": "D10-4",
+      "title": "搜索缓存上限",
+      "required": false,
+      "weight": 20,
+      "description": "400 个不同搜索词后，searchCacheSize 不超过 256。"
+    },
+    {
+      "id": "D10-5",
+      "title": "请求体上限",
+      "required": false,
+      "weight": 20,
+      "description": "2MB 请求体被 413/400 拒绝，不写入异常数据。"
+    },
+    {
+      "id": "D10-0",
+      "title": "构建、测试与无回归",
+      "required": true,
+      "weight": 0,
+      "description": "npm run build、npm test、正常登录/新建/查询/取消流程通过。"
+    }
+  ]
+}

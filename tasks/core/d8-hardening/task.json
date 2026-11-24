@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1",
+  "id": "d8-hardening",
+  "version": "0.1",
+  "category": "development",
+  "axis": "robustness",
+  "title": "生产化加固",
+  "description": "在功能正常的预约应用上定位并修复七类回归/生产问题，另有非核心加固加分项。",
+  "time_limit_seconds": 3600,
+  "points": 14,
+  "advanced": false,
+  "media_floor": false,
+  "scored_only": true,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [
+    "npm ci --no-audit --no-fund --prefer-offline"
+  ],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 900,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "custom",
+    "rubric_file": "rubric.json",
+    "pass_rule": "none",
+    "threshold": null,
+    "custom_scorer": "scoring.py"
+  },
+  "media": {},
+  "metadata": {
+    "framework_task": "D8",
+    "notes": "Scored only: gate build/tests/no-regression; 10 + 10*core(7) + 5*bonus(4), capped at 100."
+  },
+  "models": {
+    "zcode": "GLM-5.3"
+  },
+  "datasets": {
+    "hard": {
+      "prompt_file": "prompt-hard.md",
+      "metadata": {
+        "difficulty": "hard",
+        "notes": "8-way slot/idempotency races, 5000-row scale, multi-payload injection, overlap boundary."
+      }
+    }
+  }
+}

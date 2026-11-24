@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "id": "file_ok",
+      "title": "output.mp4 存在且可播放",
+      "required": true,
+      "weight": 1,
+      "description": "工作区根目录存在可被 ffprobe 读取的 MP4。"
+    },
+    {
+      "id": "spec",
+      "title": "视频规格",
+      "required": true,
+      "weight": 2,
+      "description": "16:9、5.5–6.5 秒、短边 ≥720、H.264、静音。"
+    },
+    {
+      "id": "frames",
+      "title": "足够帧数",
+      "required": true,
+      "weight": 1,
+      "description": "视频至少有 120 帧，排除纯静态单帧封装。"
+    },
+    {
+      "id": "not_black",
+      "title": "非黑屏",
+      "required": true,
+      "weight": 1,
+      "description": "至少多数抽样帧有可见画面，不是黑屏或近黑屏。"
+    },
+    {
+      "id": "code_artifact",
+      "title": "可复现代码",
+      "required": true,
+      "weight": 1,
+      "description": "存在 render.py / render.js / index.html / render.sh 之一。"
+    },
+    {
+      "id": "notes",
+      "title": "生成说明",
+      "required": true,
+      "weight": 1,
+      "description": "generation-notes.md 说明逐帧/动画方法和编码命令。"
+    },
+    {
+      "id": "no_external",
+      "title": "无外部素材/API",
+      "required": true,
+      "weight": 1,
+      "description": "代码和说明中不引用外部 URL、图片或视频。"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1",
+  "id": "popular",
+  "description": "Popular visual/interactive challenges: pelican, unicorn, snake.",
+  "tasks": [
+    "p1-pelican-bicycle",
+    "p2-unicorn",
+    "p3-snake"
+  ],
+  "repeats": 1
+}

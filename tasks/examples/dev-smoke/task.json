@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.1",
+  "id": "dev-smoke",
+  "version": "0.1",
+  "category": "development",
+  "axis": "delivery",
+  "title": "Development smoke test",
+  "description": "Minimal plumbing test: create a text file with exact content.",
+  "time_limit_seconds": 120,
+  "points": 10,
+  "advanced": false,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "default",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 60,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "weighted",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {},
+  "metadata": {
+    "purpose": "Validate the harness end-to-end; not a real evaluation task."
+  }
+}

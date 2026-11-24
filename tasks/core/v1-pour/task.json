@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.1",
+  "id": "v1-pour",
+  "version": "0.2",
+  "category": "video",
+  "axis": "media",
+  "title": "单镜头倒咖啡短视频",
+  "description": "纯文生视频：6 秒左右倒咖啡，连续流入、停止、缓慢推进，静音 16:9 MP4。",
+  "time_limit_seconds": 2700,
+  "points": 0,
+  "advanced": false,
+  "media_floor": true,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 300,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "media",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {
+    "hard_checks": [
+      "file_ok",
+      "spec"
+    ],
+    "quality_dimensions": [
+      "visual_quality",
+      "consistency",
+      "motion"
+    ]
+  },
+  "metadata": {
+    "framework_task": "V1",
+    "notes": "Media floor: ffprobe checks duration/ratio/resolution/codec/audio; motion via review. Method may be a generation model, code-rendered frames/animation, ffmpeg, a skill, or an external API; the agent must document the method.",
+    "media_method": "unrestricted",
+    "media_pass_rule": "hard_specs_only"
+  },
+  "models": {
+    "zcode": "GLM-5.3-Flash"
+  },
+  "datasets": {
+    "generation": {
+      "prompt_file": "prompt-generation.md",
+      "metadata": {
+        "method": "video-generation-only",
+        "notes": "Pure video-generation variant: main shots must come from a video generation model; code/ffmpeg only for trim/transcode/audio/stitch."
+      }
+    }
+  }
+}

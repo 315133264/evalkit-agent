@@ -1,0 +1,108 @@
+{
+  "differences": [
+    {
+      "id": "M1-1",
+      "region": [
+        130,
+        56,
+        225,
+        48
+      ],
+      "type": "typography",
+      "expected": "标题字号 46px",
+      "actual": "标题字号 38px",
+      "severity": "high"
+    },
+    {
+      "id": "M1-2",
+      "region": [
+        130,
+        128,
+        376,
+        297
+      ],
+      "type": "spacing",
+      "expected": "面板内边距 16px",
+      "actual": "面板内边距 8px",
+      "severity": "high"
+    },
+    {
+      "id": "M1-3",
+      "region": [
+        147,
+        184,
+        342,
+        68
+      ],
+      "type": "shape",
+      "expected": "卡片圆角 12px",
+      "actual": "卡片圆角 4px",
+      "severity": "high"
+    },
+    {
+      "id": "M1-4",
+      "region": [
+        436,
+        205,
+        40,
+        26
+      ],
+      "type": "color",
+      "expected": "容量标签背景 #e8f3ee",
+      "actual": "容量标签背景 #fff3c4",
+      "severity": "high"
+    },
+    {
+      "id": "M1-5",
+      "region": [
+        160,
+        197,
+        30,
+        21
+      ],
+      "type": "text",
+      "expected": "房间名“青竹”",
+      "actual": "房间名“青竹 A”",
+      "severity": "high"
+    },
+    {
+      "id": "M1-6",
+      "region": [
+        466,
+        150,
+        24,
+        19
+      ],
+      "type": "missing",
+      "expected": "显示“3 间”",
+      "actual": "“3 间”被移除",
+      "severity": "high"
+    },
+    {
+      "id": "M1-7",
+      "region": [
+        130,
+        128,
+        376,
+        297
+      ],
+      "type": "layout",
+      "expected": "面板有阴影",
+      "actual": "面板无阴影",
+      "severity": "high"
+    },
+    {
+      "id": "M1-8",
+      "region": [
+        988,
+        496,
+        305,
+        44
+      ],
+      "type": "color",
+      "expected": "提交按钮 #1f6f5c",
+      "actual": "提交按钮 #2e8b74",
+      "severity": "high"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1",
+  "id": "performance",
+  "description": "Performance/cache/efficiency tasks: X3, X5, D10, D12.",
+  "tasks": [
+    "x3-perf-opt",
+    "x5-cache-opt",
+    "d10-performance",
+    "d12-import"
+  ],
+  "repeats": 1
+}

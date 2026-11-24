@@ -1,0 +1,41 @@
+{
+  "environment": {
+    "runtime": "Python 3.14",
+    "db": "SQLite WAL",
+    "host": "local loopback, single process"
+  },
+  "dataset": {
+    "orders": 20000,
+    "items": 60000
+  },
+  "load": {
+    "requests": 12,
+    "concurrency": 2,
+    "warmup": 3
+  },
+  "runs": {
+    "before": [39374.27, 39576.40, 39576.40, 0.05, 20001],
+    "after": [137.80, 145.00, 145.00, 14.11, 1]
+  },
+  "summary": {
+    "before": {
+      "p50_ms": 39374.27,
+      "p95_ms": 39576.40,
+      "p99_ms": 39576.40,
+      "throughput_rps": 0.05,
+      "db_queries_per_report": 20001
+    },
+    "after": {
+      "p50_ms": 137.80,
+      "p95_ms": 145.00,
+      "p99_ms": 145.00,
+      "throughput_rps": 14.11,
+      "db_queries_per_report": 1
+    },
+    "improvement": {
+      "p95_pct": 99.63,
+      "throughput_pct": 28120,
+      "db_queries_pct": 99.995
+    }
+  }
+}

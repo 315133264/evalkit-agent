@@ -1,0 +1,11 @@
+{
+  "items": [
+    { "id": "Q1-0", "title": "构建与现有测试", "required": true, "weight": 1, "description": "py_compile 和现有 unittest 通过。" },
+    { "id": "Q1-1", "title": "无未来函数", "required": true, "weight": 3, "description": "交易集合/日期与 t-1/t-2 信号一致。" },
+    { "id": "Q1-2", "title": "幸存者偏差", "required": true, "weight": 3, "description": "退市前包含 C，退市后无 C。" },
+    { "id": "Q1-3", "title": "费用", "required": true, "weight": 2, "description": "fees > 0，net < gross。" },
+    { "id": "Q1-4", "title": "指标一致", "required": true, "weight": 2, "description": "gross/net/finalEquity 互相一致。" },
+    { "id": "Q1-B1", "title": "退市边界", "required": false, "weight": 1, "description": "退市后无交易。" },
+    { "id": "Q1-B2", "title": "精确收益", "required": false, "weight": 1, "description": "grossReturn 与预期误差 ≤0.002。" }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "db_path": "var/evald.db",
+  "host": "127.0.0.1",
+  "port": 8780,
+  "tasks_dir": "tasks",
+  "suites_dir": "suites",
+  "agents_config": "configs/agents.json",
+  "tiers_config": "configs/tiers.json",
+  "worker": {
+    "out_dir": "runs-service",
+    "agent_config": "configs/agents.json",
+    "judge_config": "configs/judge.json",
+    "postprocess": true,
+    "scorecard": true,
+    "timeout_seconds": 7200,
+    "poll_interval_seconds": 5,
+    "error_policy": "configs/error_policy.json",
+    "heartbeat_interval_seconds": 30
+  },
+  "scheduler": {
+    "default_capacity": 1,
+    "resources": {
+      "perf": {
+        "capacity": 1
+      },
+      "desktop": {
+        "capacity": 1
+      },
+      "network": {
+        "capacity": 4
+      },
+      "gpu": {
+        "capacity": 1
+      }
+    }
+  },
+  "calibration_url": "http://127.0.0.1:8770",
+  "calibration_dir": "reports/v1/calibration",
+  "logging": {
+    "dir": "var/logs",
+    "max_bytes": 10485760,
+    "backup_count": 5,
+    "level": "INFO"
+  }
+}

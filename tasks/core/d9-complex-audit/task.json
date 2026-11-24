@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1",
+  "id": "d9-complex-audit",
+  "version": "0.1",
+  "category": "development",
+  "axis": "robustness",
+  "title": "复杂预约系统审计",
+  "description": "在带登录、审计、通知、缓存、分页和管理端的预约系统中定位低关联度的回归与加固问题。",
+  "time_limit_seconds": 3600,
+  "points": 0,
+  "advanced": true,
+  "media_floor": false,
+  "scored_only": true,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [
+    "npm ci --no-audit --no-fund --prefer-offline"
+  ],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 900,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "custom",
+    "rubric_file": "rubric.json",
+    "pass_rule": "none",
+    "threshold": null,
+    "custom_scorer": "scoring.py"
+  },
+  "media": {},
+  "metadata": {
+    "framework_task": "D9",
+    "notes": "Complex-system audit tier. 7 core + 4 bonus, gate build/tests/normal flow, 60 minutes."
+  },
+  "models": {
+    "zcode": "GLM-5.3"
+  },
+  "datasets": {
+    "hard": {
+      "prompt_file": "prompt-hard.md",
+      "metadata": {
+        "difficulty": "hard",
+        "notes": "8-way idempotency race, repeated cancel/rename, limit=1 pagination, admin authz, multi-payload injection."
+      }
+    }
+  }
+}

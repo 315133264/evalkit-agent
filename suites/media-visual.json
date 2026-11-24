@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1",
+  "id": "media-visual",
+  "description": "Visual fidelity task: D3 design-vs-implementation page screenshot restoration.",
+  "tasks": [
+    "d3-visual"
+  ],
+  "repeats": 1
+}

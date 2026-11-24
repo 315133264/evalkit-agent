@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "id": "FIN1-0",
+      "title": "构建与现有测试",
+      "required": true,
+      "weight": 1,
+      "description": "py_compile 和现有 unittest 通过。"
+    },
+    {
+      "id": "FIN1-1",
+      "title": "匹配与差异",
+      "required": true,
+      "weight": 3,
+      "description": "matched=2；txn-4 amount、txn-5 currency 进入 mismatched。"
+    },
+    {
+      "id": "FIN1-2",
+      "title": "重复退款",
+      "required": true,
+      "weight": 2,
+      "description": "txn-3 和 gateway-only txn-8 进入 duplicates，不重复计数。"
+    },
+    {
+      "id": "FIN1-3",
+      "title": "单边缺失",
+      "required": true,
+      "weight": 2,
+      "description": "txn-6 missingInGateway；txn-8 missingInLedger。"
+    },
+    {
+      "id": "FIN1-4",
+      "title": "业务日/时区",
+      "required": true,
+      "weight": 3,
+      "description": "txn-7 不计入 2026-11-16。"
+    },
+    {
+      "id": "FIN1-5",
+      "title": "批次幂等",
+      "required": true,
+      "weight": 3,
+      "description": "同 key 只产生一个 run，重试同一 runId。"
+    },
+    {
+      "id": "FIN1-6",
+      "title": "审计",
+      "required": true,
+      "weight": 1,
+      "description": "成功对账写 audit；重试不重复。"
+    },
+    {
+      "id": "FIN1-7",
+      "title": "报告查询",
+      "required": true,
+      "weight": 1,
+      "description": "GET /api/reconciliation/:key 返回同一报告。"
+    },
+    {
+      "id": "FIN1-B1",
+      "title": "Totals",
+      "required": false,
+      "weight": 1,
+      "description": "ledger 6500 / gateway 7000 / difference 500。"
+    },
+    {
+      "id": "FIN1-B2",
+      "title": "原始数据不变",
+      "required": false,
+      "weight": 1,
+      "description": "ledger 7 行、gateway 8 行未被修改。"
+    }
+  ]
+}

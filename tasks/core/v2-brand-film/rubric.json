@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "id": "file_ok",
+      "title": "output.mp4 存在且可播放",
+      "required": true,
+      "weight": 1,
+      "description": "工作区根目录存在合法 MP4。"
+    },
+    {
+      "id": "spec",
+      "title": "视频规格",
+      "required": true,
+      "weight": 2,
+      "description": "9:16、11.5–12.5 秒、短边 ≥720、H.264。"
+    }
+  ]
+}

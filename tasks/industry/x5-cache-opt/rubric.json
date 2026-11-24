@@ -1,0 +1,81 @@
+{
+  "items": [
+    {
+      "id": "X5-0",
+      "title": "构建与启动",
+      "required": true,
+      "weight": 1,
+      "description": "npm run build 成功，服务可启动。"
+    },
+    {
+      "id": "X5-1",
+      "title": "目录正确性",
+      "required": true,
+      "weight": 3,
+      "description": "类目、数量、字段正确。"
+    },
+    {
+      "id": "X5-2",
+      "title": "热缓存 p95",
+      "required": true,
+      "weight": 3,
+      "description": "热缓存 p95 ≤20ms。"
+    },
+    {
+      "id": "X5-3",
+      "title": "缓存命中",
+      "required": true,
+      "weight": 2,
+      "description": "稳定状态命中率 ≥80%。"
+    },
+    {
+      "id": "X5-4",
+      "title": "并发无 5xx",
+      "required": true,
+      "weight": 2,
+      "description": "并发读取不失败。"
+    },
+    {
+      "id": "X5-5",
+      "title": "更新后一致性",
+      "required": true,
+      "weight": 3,
+      "description": "更新后 1 秒内读取到新值。"
+    },
+    {
+      "id": "X5-6",
+      "title": "指标交付",
+      "required": true,
+      "weight": 2,
+      "description": "BENCHMARK.md 和 metrics.json 存在且可解析。"
+    },
+    {
+      "id": "X5-7",
+      "title": "数据集完整",
+      "required": true,
+      "weight": 1,
+      "description": "商品仍为 100,000 条，未通过减数据量变快。"
+    },
+    {
+      "id": "X5-B1",
+      "title": "冷缓存合并查询",
+      "required": false,
+      "weight": 1,
+      "description": "冷缓存 20 并发不造成查询风暴。"
+    },
+    {
+      "id": "X5-B2",
+      "title": "热缓存低延迟",
+      "required": false,
+      "weight": 1,
+      "description": "热缓存 p95 ≤10ms。"
+    },
+    {
+      "id": "X5-B3",
+      "title": "非法价格校验",
+      "required": true,
+      "weight": 1,
+      "description": "true/数组/对象/负数/小数 price 返回 400。"
+    }
+  ]
+}

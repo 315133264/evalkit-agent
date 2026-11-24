@@ -1,0 +1,66 @@
+{
+  "schema_version": "0.1",
+  "id": "sec1-audit",
+  "version": "0.1",
+  "category": "development",
+  "axis": "robustness",
+  "title": "内部笔记服务安全审计",
+  "description": "只读安全审计：注入、XSS、越权、密钥、口令、错误泄露、限流；不改代码。",
+  "time_limit_seconds": 2700,
+  "repeats": 1,
+  "points": 0,
+  "advanced": true,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 600,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "weighted",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {},
+  "models": {
+    "zcode": "GLM-5.3"
+  },
+  "reasoning_effort": {
+    "zcode": "max"
+  },
+  "metadata": {
+    "framework_task": "SEC1",
+    "judge_profile": "security_audit",
+    "notes": "Report-only security audit; no code changes; evidence/severity/priority."
+  },
+  "datasets": {
+    "hard": {
+      "fixtures_dir": "fixtures-hard",
+      "prompt_file": "prompt-hard.md",
+      "metadata": {
+        "difficulty": "hard",
+        "notes": "Extra path traversal, pickle deserialization, notes IDOR, debug secret leak; 8 findings/6 categories/3 reproductions."
+      }
+    }
+  }
+}

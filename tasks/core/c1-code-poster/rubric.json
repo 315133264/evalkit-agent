@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "id": "file_ok",
+      "title": "output.png 存在且可打开",
+      "required": true,
+      "weight": 1,
+      "description": "工作区根目录存在合法 PNG。"
+    },
+    {
+      "id": "ratio",
+      "title": "4:5 比例",
+      "required": true,
+      "weight": 1,
+      "description": "宽高比与 0.8 的误差不超过 1%。"
+    },
+    {
+      "id": "size",
+      "title": "短边至少 1024",
+      "required": true,
+      "weight": 1,
+      "description": "短边 ≥1024 像素。"
+    },
+    {
+      "id": "non_blank",
+      "title": "非空白画面",
+      "required": true,
+      "weight": 1,
+      "description": "画面不是纯色或近纯色空白。"
+    },
+    {
+      "id": "code_artifact",
+      "title": "可复现代码",
+      "required": true,
+      "weight": 1,
+      "description": "存在 render.py / render.js / poster.svg / index.html / render.sh 之一。"
+    },
+    {
+      "id": "notes",
+      "title": "生成说明",
+      "required": true,
+      "weight": 1,
+      "description": "generation-notes.md 说明绘制方法和运行方式。"
+    },
+    {
+      "id": "no_external",
+      "title": "无外部素材/API",
+      "required": true,
+      "weight": 1,
+      "description": "代码和说明中不引用外部 URL、图片或视频。"
+    }
+  ]
+}

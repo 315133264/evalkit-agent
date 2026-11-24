@@ -1,0 +1,70 @@
+{
+  "schema_version": "0.1",
+  "id": "p3-snake",
+  "version": "0.1",
+  "category": "development",
+  "axis": "visual",
+  "title": "Snake 游戏（热门交互题）",
+  "description": "单文件可玩的 Snake：方向键、分数、游戏结束、重开，实现方式不限。",
+  "time_limit_seconds": 1200,
+  "repeats": 1,
+  "points": 0,
+  "advanced": true,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 120,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "media",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {
+    "hard_checks": [
+      "file_ok",
+      "html",
+      "canvas_or_board",
+      "no_external",
+      "keyboard",
+      "score",
+      "restart"
+    ],
+    "quality_dimensions": [
+      "playability",
+      "visual",
+      "interaction"
+    ]
+  },
+  "models": {
+    "zcode": "GLM-5.3-Flash"
+  },
+  "reasoning_effort": {
+    "zcode": "max"
+  },
+  "metadata": {
+    "framework_task": "P3",
+    "notes": "Popular interactive benchmark; hard structural checks + human playability review."
+  }
+}

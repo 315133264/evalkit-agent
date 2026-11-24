@@ -1,0 +1,73 @@
+{
+  "schema_version": "0.2",
+  "generated_at": null,
+  "framework_version": "0.2",
+  "candidates": [
+    {
+      "config_id": null,
+      "candidate": null,
+      "track": "current_configuration",
+      "task_results": {
+        "D1": { "task_score": null, "task_pass": null, "state": null },
+        "D2": { "task_score": null, "task_pass": null, "state": null },
+        "D3": { "task_score": null, "task_pass": null, "state": null },
+        "D5": { "task_score": null, "task_pass": null, "state": null },
+        "D8": { "task_score": null, "fixes_fixed": null, "fixes_total": 6, "state": "scored" },
+        "M1": { "task_score": null, "task_pass": null, "state": null },
+        "M2": { "task_score": null, "task_pass": null, "state": null }
+      },
+      "media_results": {
+        "I1": { "hard_pass": null, "quality_1_to_5": null, "state": null },
+        "V1": { "hard_pass": null, "quality_1_to_5": null, "state": null }
+      },
+      "advanced_results": {
+        "D4": { "task_score": null, "task_pass": null, "state": null },
+        "D6": { "task_score": null, "task_pass": null, "state": null },
+        "I2": { "hard_pass": null, "quality_1_to_5": null, "state": null },
+        "V2": { "hard_pass": null, "quality_1_to_5": null, "state": null }
+      },
+      "coverage": {
+        "scoring_tasks_executed": null,
+        "scoring_tasks_total": 7,
+        "complete": null
+      },
+      "dev_score": null,
+      "understanding_score": null,
+      "core_score": null,
+      "dev_autonomous_pass_rate": null,
+      "dev_pass_tasks_total": 4,
+      "understanding_pass_rate": null,
+      "maintainability_1_to_5": null,
+      "media_floor": {
+        "I1_state": null,
+        "V1_state": null,
+        "floor_passed": null,
+        "quality_passed": null,
+        "quality_average": null,
+        "notes": null
+      },
+      "efficiency": {
+        "first_green_median_seconds": null,
+        "deliver_median_seconds": null,
+        "human_minutes": null,
+        "cost_known": null,
+        "cost_estimate_type": null,
+        "stability_runs": null,
+        "stability_pass_counts": null,
+        "stability_score_range": null
+      },
+      "tier": null,
+      "risks": [],
+      "recommendation": null,
+      "caveats": []
+    }
+  ],
+  "decision": {
+    "primary": null,
+    "conditions": [],
+    "runner_up": null,
+    "not_recommended": [],
+    "weight_sensitivity_note": null,
+    "evidence_index_path": null
+  }
+}

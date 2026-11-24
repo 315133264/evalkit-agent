@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evald dashboard</title>
+<style>
+  :root {
+    --bg:#f4f6f9; --card:#fff; --ink:#1f2937; --muted:#6b7280;
+    --line:#e5e7eb; --accent:#2563eb; --good:#15803d; --bad:#b91c1c;
+    --warn:#b45309; --soft:#eff6ff;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  header { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); padding:14px 24px; display:flex; align-items:center; gap:16px; backdrop-filter:blur(8px); }
+  header h1 { font-size:18px; margin:0; }
+  header .sub { color:var(--muted); font-size:12px; }
+  header .right { margin-left:auto; display:flex; gap:10px; align-items:center; font-size:12px; color:var(--muted); }
+  a { color:var(--accent); text-decoration:none; }
+  main { padding:20px 24px 60px; max-width:1500px; margin:0 auto; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; }
+  .stat { padding:12px 14px; }
+  .stat .k { color:var(--muted); font-size:12px; }
+  .stat .v { font-size:24px; font-weight:700; margin-top:2px; }
+  .grid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:16px; margin-bottom:16px; }
+  @media (max-width:1000px) { .grid { grid-template-columns:1fr; } }
+  .card-head { padding:12px 14px; border-bottom:1px solid #f1f3f6; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .card-head h2 { font-size:15px; margin:0; }
+  .card-body { padding:0; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #f1f3f6; font-size:13px; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; background:#fbfcfe; }
+  tr.job-row { cursor:pointer; }
+  tr.job-row:hover { background:#f8fafc; }
+  .muted { color:var(--muted); }
+  .badge { display:inline-block; padding:2px 7px; border-radius:999px; font-size:11px; background:#eef2f7; color:#475569; white-space:nowrap; }
+  .badge.running { background:#eff6ff; color:#1d4ed8; }
+  .badge.completed { background:#ecfdf5; color:#047857; }
+  .badge.failed { background:#fef2f2; color:#b91c1c; }
+  .badge.blocked { background:#fffbeb; color:#b45309; }
+  .badge.canceled { background:#f3f4f6; color:#6b7280; }
+  .badge.queued { background:#f8fafc; color:#64748b; }
+  .bar { height:6px; background:#eef2f7; border-radius:999px; overflow:hidden; min-width:80px; }
+  .bar > span { display:block; height:100%; background:var(--accent); }
+  .bar.good > span { background:var(--good); }
+  .bar.bad > span { background:var(--bad); }
+  .job-id { font:12px ui-monospace,monospace; color:#334155; }
+  .actions { display:flex; gap:6px; flex-wrap:wrap; }
+  button { border:1px solid var(--line); background:#fff; border-radius:7px; padding:4px 8px; cursor:pointer; font-size:12px; }
+  button:hover { border-color:#cbd5e1; }
+  button.danger { color:var(--bad); }
+  .detail-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .detail-head h2 { margin:0; font-size:17px; }
+  .detail-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; padding:14px; }
+  .detail-block h3 { font-size:13px; margin:0 0 6px; color:var(--muted); }
+  .recent { max-height:280px; overflow:auto; }
+  .empty { padding:24px; color:var(--muted); text-align:center; }
+  .calib { padding:14px; }
+  .calib .row { display:flex; align-items:center; gap:10px; margin-top:8px; }
+  .calib .bar { flex:1; }
+  .toast { position:fixed; right:20px; bottom:20px; background:#111827; color:#fff; padding:8px 12px; border-radius:8px; opacity:0; transition:.2s; pointer-events:none; font-size:13px; }
+  .toast.show { opacity:1; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>evald dashboard</h1>
+    <div class="sub">评估控制面 · 阶段性结果 · Agent 主动轮询</div>
+  </div>
+  <div class="right">
+    <span id="health">health: …</span>
+    <span>每 5 秒刷新</span>
+    <a href="/docs" target="_blank">API docs</a>
+  </div>
+</header>
+
+<main>
+  <section class="cards" id="summary"></section>
+
+  <section class="grid">
+    <div class="card">
+      <div class="card-head"><h2>Jobs</h2><span class="muted" id="job-count"></span></div>
+      <div class="card-body" id="jobs"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Agent 状态</h2><span class="muted">quota / auth / cooldown</span></div>
+      <div class="card-body" id="agents"></div>
+    </div>
+  </section>
+
+  <section class="card" id="detail" hidden>
+    <div class="card-head">
+      <div class="detail-head"><h2 id="detail-title">Job</h2><span id="detail-badge"></span></div>
+      <div class="actions">
+        <a id="manifest-link" class="badge" target="_blank">manifest</a>
+        <button id="cancel-btn" class="danger">取消未完成 run</button>
+      </div>
+    </div>
+    <div class="detail-grid" id="detail-body"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>人工校准</h2><a id="calib-link" target="_blank">打开校准页</a></div>
+    <div class="calib" id="calibration"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const el = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+let currentJob = null;
+
+function toast(text) {
+  const node = el('toast'); node.textContent = text; node.classList.add('show');
+  setTimeout(() => node.classList.remove('show'), 1800);
+}
+
+function badge(state) {
+  return `<span class="badge ${esc(state)}">${esc(state)}</span>`;
+}
+
+function pctBar(pct, cls='') {
+  const value = Math.max(0, Math.min(100, Number(pct) || 0));
+  return `<div class="bar ${cls}"><span style="width:${value}%"></span></div>`;
+}
+
+function fmtTime(value) {
+  if (!value) return '—';
+  return String(value).replace('T', ' ').replace('+00:00', ' UTC');
+}
+
+async function fetchJSON(url, options) {
+  const res = await fetch(url, options);
+  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+  return res.json();
+}
+
+async function loadAll() {
+  try {
+    const [health, jobs, progress, agents, calibration, storage] = await Promise.all([
+      fetchJSON('/api/health'),
+      fetchJSON('/api/jobs?limit=100'),
+      fetchJSON('/api/progress?limit=100'),
+      fetchJSON('/api/agents/state'),
+      fetchJSON('/api/calibration/summary'),
+      fetchJSON('/api/storage')
+    ]);
+    el('health').textContent = `health: ${health.ok ? 'ok' : 'error'} · ${health.jobs} jobs`;
+    renderSummary(jobs, progress, calibration, storage);
+    renderJobs(jobs);
+    renderAgents(agents);
+    renderCalibration(calibration);
+    if (currentJob) await selectJob(currentJob, true);
+  } catch (err) {
+    el('health').textContent = `health: error`;
+    console.error(err);
+  }
+}
+
+function fmtBytes(value) {
+  const n = Number(value) || 0;
+  if (n >= 1024 ** 3) return `${(n / 1024 ** 3).toFixed(1)} GB`;
+  if (n >= 1024 ** 2) return `${(n / 1024 ** 2).toFixed(1)} MB`;
+  if (n >= 1024) return `${(n / 1024).toFixed(0)} KB`;
+  return `${n} B`;
+}
+
+function renderSummary(jobs, progress, calibration, storage) {
+  const counts = jobs.reduce((acc, job) => {
+    acc.total += job.total_runs || 0;
+    for (const key of ['queued','running','scored','failed','blocked','canceled']) acc[key] += (job.counts?.[key] || 0);
+    return acc;
+  }, {total:0,queued:0,running:0,scored:0,failed:0,blocked:0,canceled:0});
+  el('summary').innerHTML = [
+    ['active jobs', progress.length],
+    ['total runs', counts.total],
+    ['scored', counts.scored],
+    ['running', counts.running],
+    ['queued', counts.queued],
+    ['failed', counts.failed],
+    ['blocked', counts.blocked],
+    ['calibration', `${calibration.labeled}/${calibration.total}`],
+    ['run disk', fmtBytes(storage.runs_service_bytes)],
+    ['disk free', `${storage.disk_free_pct}%`],
+    ['artifacts', storage.warnings.length ? `${storage.warnings.length} warnings` : 'ok']
+  ].map(([k,v]) => `<div class="card stat"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>`).join('');
+}
+
+function renderJobs(jobs) {
+  el('job-count').textContent = `${jobs.length} jobs`;
+  if (!jobs.length) { el('jobs').innerHTML = '<div class="empty">还没有 job</div>'; return; }
+  el('jobs').innerHTML = `<table><thead><tr><th>Job</th><th>Suite</th><th>状态</th><th>进度</th><th>scored</th><th>失败/阻塞</th><th>创建</th></tr></thead><tbody>` +
+    jobs.map(job => {
+      const c = job.counts || {};
+      const done = (c.scored || 0) + (c.failed || 0) + (c.canceled || 0);
+      const pct = job.total_runs ? Math.round(done / job.total_runs * 100) : 0;
+      return `<tr class="job-row" data-job="${esc(job.id)}">
+        <td><span class="job-id">${esc(job.id)}</span></td>
+        <td>${esc(job.suite)}</td>
+        <td>${badge(job.state)}</td>
+        <td>${pctBar(pct, job.state === 'completed' ? 'good' : (job.state === 'failed' ? 'bad' : ''))}<span class="muted">${pct}%</span></td>
+        <td>${c.scored || 0}/${job.total_runs}</td>
+        <td>${c.failed || 0} / ${c.blocked || 0}</td>
+        <td class="muted">${esc(fmtTime(job.created_at))}</td>
+      </tr>`;
+    }).join('') + '</tbody></table>';
+  document.querySelectorAll('tr.job-row').forEach(row => row.addEventListener('click', () => selectJob(row.dataset.job)));
+}
+
+function renderAgents(agents) {
+  if (!agents.length) { el('agents').innerHTML = '<div class="empty">没有 agent</div>'; return; }
+  el('agents').innerHTML = `<table><thead><tr><th>Agent</th><th>状态</th><th>until / reason</th><th></th></tr></thead><tbody>` +
+    agents.map(a => `<tr><td>${esc(a.agent)}</td><td>${badge(a.state)}</td>
+      <td class="muted">${esc(a.blocked_until || a.reason || '—')}</td>
+      <td>${a.state !== 'ready' ? `<button onclick="clearAgent('${esc(a.agent)}')">clear</button>` : ''}</td></tr>`).join('') + '</tbody></table>';
+}
+
+function renderCalibration(c) {
+  const tracks = Object.entries(c.by_track || {}).map(([name, t]) =>
+    `<div class="row"><span class="badge">${esc(name)}</span><span class="muted">${t.labeled}/${t.total}</span>${pctBar(t.total ? t.labeled / t.total * 100 : 0, 'good')}</div>`).join('');
+  el('calib-link').href = c.url || '#';
+  el('calibration').innerHTML = `<div>已评 <strong>${c.labeled}</strong> / ${c.total}，进行中 ${c.in_progress}</div>${tracks || '<div class="muted">暂无校准包</div>'}`;
+}
+
+async function selectJob(jobId, silent = false) {
+  currentJob = jobId;
+  try {
+    const [job, progress, runs] = await Promise.all([
+      fetchJSON(`/api/jobs/${encodeURIComponent(jobId)}`),
+      fetchJSON(`/api/jobs/${encodeURIComponent(jobId)}/progress?recent_limit=20`),
+      fetchJSON(`/api/jobs/${encodeURIComponent(jobId)}/runs?limit=1000`)
+    ]);
+    el('detail').hidden = false;
+    el('detail-title').textContent = `${job.id} · ${job.suite}`;
+    el('detail-badge').innerHTML = badge(job.state);
+    el('manifest-link').href = `/api/jobs/${encodeURIComponent(job.id)}/manifest`;
+    el('cancel-btn').dataset.job = job.id;
+    el('cancel-btn').disabled = ['completed','canceled'].includes(job.state);
+    const agentRows = Object.entries(progress.by_agent || {}).map(([name, s]) =>
+      `<tr><td>${esc(name)}</td><td>${s.runs}</td><td>${s.scored}</td><td>${s.failed}</td><td>${s.blocked}</td><td>${s.mean_score ?? '—'}</td></tr>`).join('');
+    const taskRows = Object.entries(progress.by_task || {}).map(([name, s]) =>
+      `<tr><td>${esc(name)}</td><td>${s.runs}</td><td>${s.scored}</td><td>${s.failed}</td><td>${s.blocked}</td><td>${s.mean_score ?? '—'}</td></tr>`).join('');
+    const recentRows = (progress.recent || []).map(r =>
+      `<tr><td>${esc(r.task_id)}</td><td>${esc(r.agent)}</td><td>${badge(r.state)}</td><td>${r.score ?? '—'}</td><td>${esc(r.error_class || r.outcome || '—')}</td><td class="muted">${esc(fmtTime(r.finished_at))}</td></tr>`).join('');
+    el('detail-body').innerHTML = `
+      <div class="detail-block">
+        <h3>总进度</h3>
+        <div>${pctBar(progress.percent, progress.terminal ? 'good' : '')}</div>
+        <div class="muted">${progress.percent}% · scored ${progress.scored} · running ${progress.running} · queued ${progress.queued} · failed ${progress.failed} · blocked ${progress.blocked} · ${Math.round(progress.elapsed_seconds/60)}m</div>
+      </div>
+      <div class="detail-block">
+        <h3>按 Agent</h3>
+        <table><thead><tr><th>Agent</th><th>runs</th><th>scored</th><th>failed</th><th>blocked</th><th>mean</th></tr></thead><tbody>${agentRows || '<tr><td colspan="6" class="muted">无</td></tr>'}</tbody></table>
+      </div>
+      <div class="detail-block">
+        <h3>按任务</h3>
+        <table><thead><tr><th>Task</th><th>runs</th><th>scored</th><th>failed</th><th>blocked</th><th>mean</th></tr></thead><tbody>${taskRows || '<tr><td colspan="6" class="muted">无</td></tr>'}</tbody></table>
+      </div>
+      <div class="detail-block recent">
+        <h3>最近完成</h3>
+        <table><thead><tr><th>Task</th><th>Agent</th><th>状态</th><th>分数</th><th>outcome</th><th>完成时间</th></tr></thead><tbody>${recentRows || '<tr><td colspan="6" class="muted">暂无</td></tr>'}</tbody></table>
+      </div>`;
+  } catch (err) {
+    if (!silent) toast(`job 加载失败: ${err.message}`);
+  }
+}
+
+async function clearAgent(agent) {
+  try {
+    await fetch(`/api/agents/${encodeURIComponent(agent)}/clear`, {method:'POST'});
+    toast(`已清除 ${agent}`);
+    await loadAll();
+  } catch (err) { toast(`清除失败: ${err.message}`); }
+}
+
+async function cancelJob(jobId) {
+  if (!confirm(`取消 ${jobId} 的未完成 run？`)) return;
+  try {
+    await fetch(`/api/jobs/${encodeURIComponent(jobId)}/cancel`, {method:'POST'});
+    toast('已取消');
+    await loadAll();
+  } catch (err) { toast(`取消失败: ${err.message}`); }
+}
+
+el('cancel-btn').addEventListener('click', () => cancelJob(el('cancel-btn').dataset.job));
+loadAll();
+setInterval(loadAll, 5000);
+</script>
+</body>
+</html>

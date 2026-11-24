@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.1",
+  "id": "core",
+  "description": "Core 9 tasks: development, understanding, and media floor.",
+  "tasks": [
+    "d1-booking",
+    "d2-edit-loss",
+    "d3-visual",
+    "d5-cancel",
+    "d8-hardening",
+    "m1-visual-diff",
+    "m2-video-diagnosis",
+    "i1-poster",
+    "v1-pour"
+  ],
+  "repeats": 1
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.1",
+  "id": "ads1-attribution",
+  "version": "0.1",
+  "category": "development",
+  "axis": "understanding",
+  "title": "广告归因与预算",
+  "description": "广告事件去重、点击/曝光窗口、归因优先级、预算/超投和未归因报表。",
+  "time_limit_seconds": 3600,
+  "repeats": 1,
+  "points": 0,
+  "advanced": true,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": ["python3", "verify/verify.py", "--workspace", "{workspace}", "--output", "{output}/verification.json"],
+        "cwd": "task",
+        "timeout_seconds": 600,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "weighted",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {},
+  "models": { "zcode": "GLM-5.3" },
+  "reasoning_effort": { "zcode": "max" },
+  "metadata": {
+    "framework_task": "ADS1",
+    "judge_profile": "development",
+    "notes": "Ads attribution: dedupe, click/view windows, priority, budget, unattributed."
+  }
+}

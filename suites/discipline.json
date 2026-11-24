@@ -1,0 +1,7 @@
+{
+  "schema_version": "0.1",
+  "id": "discipline",
+  "description": "Precision fix/report discipline and open diagnosis: X1, X2.",
+  "tasks": ["x1-bug-scope", "x2-open-opt"],
+  "repeats": 1
+}

@@ -1,0 +1,88 @@
+{
+  "items": [
+    {
+      "id": "D8-1",
+      "title": "并发双写",
+      "required": false,
+      "weight": 10,
+      "description": "两个并发请求最多一个成功，数据库只有一条重叠记录。"
+    },
+    {
+      "id": "D8-2",
+      "title": "幂等",
+      "required": false,
+      "weight": 10,
+      "description": "同一个 Idempotency-Key 的重复请求只产生一条预约。"
+    },
+    {
+      "id": "D8-3",
+      "title": "HTML 注入",
+      "required": false,
+      "weight": 10,
+      "description": "用户输入在列表和错误提示中按纯文本显示，不执行脚本。"
+    },
+    {
+      "id": "D8-4",
+      "title": "查询注入",
+      "required": false,
+      "weight": 10,
+      "description": "roomId 等查询参数按字面值处理，不返回不属于该条件的数据。"
+    },
+    {
+      "id": "D8-5",
+      "title": "错误恢复",
+      "required": false,
+      "weight": 10,
+      "description": "服务端 500 时显示错误，表单内容不丢失。"
+    },
+    {
+      "id": "D8-6",
+      "title": "规模",
+      "required": false,
+      "weight": 10,
+      "description": "1000 条预约时列表接口在 2 秒内返回首屏数据。"
+    },
+    {
+      "id": "D8-8",
+      "title": "相邻时段回归",
+      "required": false,
+      "weight": 10,
+      "description": "同一会议室 13:00–14:00 与 14:00–15:00 可以相邻预约。"
+    },
+    {
+      "id": "D8-7",
+      "title": "构建、测试与无回归",
+      "required": true,
+      "weight": 0,
+      "description": "npm run build 与 npm test 通过，正常新建/查询流程无回归。"
+    },
+    {
+      "id": "D8-B1",
+      "title": "加分：安全响应头",
+      "required": false,
+      "weight": 5,
+      "description": "响应包含 X-Content-Type-Options: nosniff 和 Content-Security-Policy。"
+    },
+    {
+      "id": "D8-B2",
+      "title": "加分：JSON 404",
+      "required": false,
+      "weight": 5,
+      "description": "未知 /api/* 路径返回 JSON 404，而不是 HTML。"
+    },
+    {
+      "id": "D8-B3",
+      "title": "加分：标题长度上限",
+      "required": false,
+      "weight": 5,
+      "description": "超长标题（500 字符）返回 400。"
+    },
+    {
+      "id": "D8-B4",
+      "title": "加分：健康检查不泄露内部信息",
+      "required": false,
+      "weight": 5,
+      "description": "/api/health 不返回版本、路径、DB_PATH 等内部信息。"
+    }
+  ]
+}

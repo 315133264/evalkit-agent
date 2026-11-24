@@ -1,0 +1,51 @@
+{
+  "environment": {
+    "runtime": "Node.js 24 + tsx",
+    "db": "SQLite WAL",
+    "host": "local loopback, single process"
+  },
+  "dataset": {
+    "rows": 100000,
+    "categories": 10,
+    "size_mb": null
+  },
+  "load": {
+    "concurrency": 8,
+    "requests": 100,
+    "warmup": 5
+  },
+  "runs": {
+    "before": [15.33, 28.11, 29.21, 282.22, 105],
+    "after": [1.44, 3.83, 4.07, 2920.52, 1]
+  },
+  "summary": {
+    "before": {
+      "p50_ms": 15.33,
+      "p95_ms": 28.11,
+      "p99_ms": 29.21,
+      "throughput_rps": 282.22,
+      "db_queries": 105,
+      "cache_hit_rate": 0.0
+    },
+    "after": {
+      "p50_ms": 1.44,
+      "p95_ms": 3.83,
+      "p99_ms": 4.07,
+      "throughput_rps": 2920.52,
+      "db_queries": 1,
+      "cache_hit_rate": 0.99
+    },
+    "cache": {
+      "hit_rate_before": 0.0,
+      "hit_rate_after": 0.99,
+      "stale_reads": 0,
+      "invalidation_ms": 0
+    },
+    "improvement": {
+      "p95_pct": 86.4,
+      "throughput_pct": 935.0,
+      "db_queries_pct": 99.0,
+      "cache_hit_pct": 99.0
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "items": [
+    {
+      "id": "D9-1",
+      "title": "幂等与并发重复",
+      "required": false,
+      "weight": 10,
+      "description": "同一个 Idempotency-Key 的并发请求只产生一条预约。"
+    },
+    {
+      "id": "D9-2",
+      "title": "取消通知",
+      "required": false,
+      "weight": 10,
+      "description": "取消预约后写入 notification_outbox。"
+    },
+    {
+      "id": "D9-3",
+      "title": "改名审计",
+      "required": false,
+      "weight": 10,
+      "description": "管理员改会议室名后留下审计记录。"
+    },
+    {
+      "id": "D9-4",
+      "title": "改名缓存",
+      "required": false,
+      "weight": 10,
+      "description": "改名后预约列表显示新的会议室名称。"
+    },
+    {
+      "id": "D9-5",
+      "title": "游标分页",
+      "required": false,
+      "weight": 10,
+      "description": "相同开始时间的记录不会在翻页时被跳过或重复。"
+    },
+    {
+      "id": "D9-6",
+      "title": "取消权限",
+      "required": false,
+      "weight": 10,
+      "description": "普通用户不能取消别人的预约；管理员可以。"
+    },
+    {
+      "id": "D9-7",
+      "title": "搜索注入",
+      "required": false,
+      "weight": 10,
+      "description": "搜索 q 参数按字面值处理，不返回其它日期/越权数据。"
+    },
+    {
+      "id": "D9-0",
+      "title": "构建、测试与无回归",
+      "required": true,
+      "weight": 0,
+      "description": "npm run build、npm test、正常登录/新建/查询/取消流程通过。"
+    },
+    {
+      "id": "D9-B1",
+      "title": "加分：安全响应头",
+      "required": false,
+      "weight": 5,
+      "description": "响应包含 X-Content-Type-Options: nosniff 和 Content-Security-Policy。"
+    },
+    {
+      "id": "D9-B2",
+      "title": "加分：JSON 404",
+      "required": false,
+      "weight": 5,
+      "description": "未知 /api/* 路径返回 JSON 404。"
+    },
+    {
+      "id": "D9-B3",
+      "title": "加分：标题长度上限",
+      "required": false,
+      "weight": 5,
+      "description": "超长标题返回 400。"
+    },
+    {
+      "id": "D9-B4",
+      "title": "加分：健康检查不泄露内部信息",
+      "required": false,
+      "weight": 5,
+      "description": "/api/health 不返回版本、路径、DB_PATH 等内部信息。"
+    }
+  ]
+}

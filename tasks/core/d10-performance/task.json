@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1",
+  "id": "d10-performance",
+  "version": "0.1",
+  "category": "performance",
+  "axis": "performance",
+  "title": "性能与稳定性优化",
+  "description": "在并发、缓存、内存边界和超大请求下优化预约系统。",
+  "time_limit_seconds": 3600,
+  "points": 0,
+  "advanced": true,
+  "media_floor": false,
+  "scored_only": true,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [
+    "npm ci --no-audit --no-fund --prefer-offline"
+  ],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 1200,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "custom",
+    "rubric_file": "rubric.json",
+    "pass_rule": "none",
+    "threshold": null,
+    "custom_scorer": "scoring.py"
+  },
+  "media": {},
+  "metadata": {
+    "framework_task": "D10",
+    "notes": "Non-functional optimization task: concurrency, cache hit/stampede, memory bound, payload limit. 5 core x 20, gate build/test/normal flow."
+  },
+  "models": {
+    "zcode": "GLM-5.3"
+  },
+  "datasets": {
+    "hard": {
+      "prompt_file": "prompt-hard.md",
+      "metadata": {
+        "difficulty": "hard",
+        "notes": "300 writes/40 workers, 200 stampede, 500 hits, 1000 searches capped at 128, 4MB body."
+      }
+    }
+  }
+}

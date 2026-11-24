@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/evalkit/task.schema.json",
+  "title": "evalkit task pack",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "category",
+    "title",
+    "time_limit_seconds",
+    "prompt_file",
+    "verification",
+    "scoring"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+    "version": { "type": "string" },
+    "category": {
+      "type": "string",
+      "enum": ["development", "understanding", "image", "video", "performance", "generic"]
+    },
+    "axis": {
+      "type": "string",
+      "enum": ["delivery", "repair", "visual", "maintenance", "robustness", "understanding", "media", "performance", "custom"]
+    },
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "time_limit_seconds": { "type": "integer", "minimum": 0 },
+    "points": { "type": "number", "minimum": 0 },
+    "advanced": { "type": "boolean" },
+    "media_floor": { "type": "boolean" },
+    "scored_only": { "type": "boolean" },
+    "prompt_file": { "type": "string" },
+    "fixtures_dir": { "type": "string" },
+    "datasets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "points": { "type": "number", "minimum": 0 },
+          "time_limit_seconds": { "type": "integer", "minimum": 0 },
+          "fixtures_dir": { "type": "string" },
+          "prompt_file": { "type": "string" },
+          "setup": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                { "type": "string" },
+                { "type": "array", "items": { "type": "string" } }
+              ]
+            }
+          },
+          "metadata": { "type": "object" }
+        }
+      }
+    },
+    "setup": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "type": "string" },
+          { "type": "array", "items": { "type": "string" } }
+        ]
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": ["mode"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["command", "manual", "composite"] },
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["command"],
+            "properties": {
+              "name": { "type": "string" },
+              "command": {
+                "oneOf": [
+                  { "type": "string" },
+                  { "type": "array", "items": { "type": "string" } }
+                ]
+              },
+              "cwd": { "type": "string", "enum": ["workspace", "task"] },
+              "timeout_seconds": { "type": "number" },
+              "result_file": { "type": "string" },
+              "shell": { "type": "boolean" },
+              "env": { "type": "object" }
+            }
+          }
+        }
+      }
+    },
+    "scoring": {
+      "type": "object",
+      "required": ["strategy"],
+      "properties": {
+        "strategy": {
+          "type": "string",
+          "enum": ["weighted", "count", "f1", "custom", "media"]
+        },
+        "rubric_file": { "type": "string" },
+        "pass_rule": { "type": "string", "enum": ["all_required", "none", "threshold"] },
+        "threshold": { "type": ["number", "null"] },
+        "custom_scorer": { "type": ["string", "null"] }
+      }
+    },
+    "media": {
+      "type": "object",
+      "properties": {
+        "hard_checks": { "type": "array", "items": { "type": "string" } },
+        "quality_dimensions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "metadata": { "type": "object" }
+  },
+  "additionalProperties": true
+}

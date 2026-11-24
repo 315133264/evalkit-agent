@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.1",
+  "id": "d4-recurring",
+  "version": "0.1",
+  "category": "development",
+  "axis": "robustness",
+  "title": "每周重复预约与整批原子性",
+  "description": "在现有预约项目上增加每周重复 2/3/4 次、全日期冲突检查和整批原子写入。",
+  "time_limit_seconds": 2700,
+  "points": 0,
+  "advanced": true,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [
+    "npm ci --no-audit --no-fund --prefer-offline"
+  ],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 900,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "weighted",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {},
+  "metadata": {
+    "framework_task": "D4",
+    "notes": "Advanced feature: repeatCount 2-4, all-date conflict check, atomic batch write."
+  },
+  "models": {
+    "zcode": "GLM-5.3"
+  }
+}

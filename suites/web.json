@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1",
+  "id": "web",
+  "description": "Internet feed pagination/cache task (WEB1).",
+  "tasks": [
+    "web1-feed"
+  ],
+  "repeats": 1
+}

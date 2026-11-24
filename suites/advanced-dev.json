@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.1",
+  "id": "advanced-dev",
+  "description": "Advanced development tasks D4, D6, D9-D13, X5, FIN1, ADS1, QUANT1.",
+  "tasks": [
+    "d4-recurring",
+    "d6-revision",
+    "d9-complex-audit",
+    "d10-performance",
+    "d11-orders",
+    "d12-import",
+    "d13-legacy",
+    "x5-cache-opt",
+    "fin1-recon",
+    "ads1-attribution",
+    "quant1-backtest",
+    "auto1-can",
+    "sec1-audit",
+    "web1-feed",
+    "data1-pipeline"
+  ],
+  "repeats": 1
+}

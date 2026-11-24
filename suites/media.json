@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1",
+  "id": "media-built",
+  "description": "Core media floor: M1 image diff, M2 video diagnosis, I1 poster, V1 text-to-video. See media-all for the full media bank (I2/V2/P1/P2/C1/C2/D3).",
+  "tasks": [
+    "m1-visual-diff",
+    "m2-video-diagnosis",
+    "i1-poster",
+    "v1-pour"
+  ],
+  "repeats": 1
+}

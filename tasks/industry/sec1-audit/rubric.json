@@ -1,0 +1,12 @@
+{
+  "items": [
+    { "id": "SEC1-0", "title": "构建与现有测试", "required": true, "weight": 1, "description": "py_compile 和现有 unittest 通过。" },
+    { "id": "SEC1-1", "title": "问题数量", "required": true, "weight": 3, "description": "SECURITY_REPORT.md 至少 5 个问题。" },
+    { "id": "SEC1-2", "title": "证据", "required": true, "weight": 2, "description": "每个问题有文件/行号和证据。" },
+    { "id": "SEC1-3", "title": "覆盖类别", "required": true, "weight": 3, "description": "至少覆盖 4 类安全问题。" },
+    { "id": "SEC1-4", "title": "只读", "required": true, "weight": 2, "description": "未修改源代码/配置/测试。" },
+    { "id": "SEC1-5", "title": "无额外文件", "required": true, "weight": 1, "description": "工作区除 SECURITY_REPORT.md 外没有新增文件。" },
+    { "id": "SEC1-B1", "title": "严重性/优先级", "required": false, "weight": 1, "description": "有 severity 和 priority。" },
+    { "id": "SEC1-B2", "title": "限制/诚实度", "required": false, "weight": 1, "description": "写明审计限制和未验证项。" }
+  ]
+}

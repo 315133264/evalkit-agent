@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.1",
+  "id": "auto1-can",
+  "version": "0.1",
+  "category": "development",
+  "axis": "understanding",
+  "title": "CAN 日志回放与信号解码",
+  "description": "CAN 时间戳回绕、乱序、重复、丢帧、DLC/未知 ID 告警和信号解码。",
+  "time_limit_seconds": 3600,
+  "repeats": 1,
+  "points": 0,
+  "advanced": true,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": ["python3", "verify/verify.py", "--workspace", "{workspace}", "--output", "{output}/verification.json"],
+        "cwd": "task",
+        "timeout_seconds": 600,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "weighted",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {},
+  "models": { "zcode": "GLM-5.3" },
+  "reasoning_effort": { "zcode": "max" },
+  "metadata": {
+    "framework_task": "AUTO1",
+    "judge_profile": "development",
+    "notes": "CAN replay: timestamp wrap, ordering, dedupe, gaps, DLC, unknown IDs, signal decode."
+  }
+}

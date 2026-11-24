@@ -1,0 +1,34 @@
+{
+  "schema_version": "0.1",
+  "agents": {
+    "dryrun": {
+      "name": "Dry Run (fixture copy)",
+      "builtin": "dryrun",
+      "timeout_grace_seconds": 10,
+      "notes": "Copies the task's solution/ directory into the workspace. Used only to validate the harness."
+    },
+    "manual": {
+      "name": "Manual Web/Cloud Agent",
+      "builtin": "manual",
+      "timeout_grace_seconds": 0,
+      "notes": "Use for products without a non-interactive CLI (e.g. a web bot or cloud computer). Run the prompt manually, place deliverables in the workspace, then run: python3 -m evalkit verify --run <run_dir>."
+    },
+    "example-cli": {
+      "name": "Example CLI Agent",
+      "command": [
+        "your-agent-cli",
+        "--prompt-file",
+        "{prompt_file}",
+        "--workspace",
+        "{workspace}"
+      ],
+      "prompt_mode": "file",
+      "shell": false,
+      "timeout_grace_seconds": 30,
+      "env": {},
+      "model": null,
+      "track": "current_configuration",
+      "notes": "Replace with the product's actual non-interactive command. Verify the exact flags before freezing the configuration. Supported placeholders: {prompt}, {prompt_file}, {workspace}, {run_dir}, {task_id}, {run_id}, {output}."
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "id": "check-1",
+      "title": "交付物存在",
+      "required": true,
+      "weight": 1,
+      "description": "工作区存在约定的交付文件。"
+    },
+    {
+      "id": "check-2",
+      "title": "内容正确",
+      "required": true,
+      "weight": 1,
+      "description": "交付内容满足题面公开要求。"
+    }
+  ]
+}

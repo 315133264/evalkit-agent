@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/evalkit/verification.schema.json",
+  "title": "evalkit verification result",
+  "type": "object",
+  "required": ["checks", "metrics", "media"],
+  "properties": {
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "passed"],
+        "properties": {
+          "id": { "type": "string" },
+          "passed": { "type": "boolean" },
+          "value": {},
+          "evidence": { "type": ["string", "null"] },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "metrics": { "type": "object" },
+    "media": { "type": "object" },
+    "manual_required": { "type": "boolean" }
+  },
+  "additionalProperties": true
+}

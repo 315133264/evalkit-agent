@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.1",
+  "tiers": [
+    {
+      "id": "T1",
+      "name": "基础交付",
+      "checks": [
+        { "task": "d1-booking", "pass": true },
+        { "task": "d3-visual", "pass": true }
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "T2",
+      "name": "维护修复",
+      "checks": [
+        { "task": "d2-edit-loss", "pass": true },
+        { "task": "d5-cancel", "pass": true }
+      ],
+      "prerequisites": ["T1"]
+    },
+    {
+      "id": "T3",
+      "name": "生产加固",
+      "checks": [
+        { "task": "d8-hardening", "min_fixes": 6 }
+      ],
+      "prerequisites": ["T2"]
+    },
+    {
+      "id": "T4",
+      "name": "复杂系统审计",
+      "checks": [
+        { "task": "d9-complex-audit", "min_fixes": 6 }
+      ],
+      "prerequisites": ["T3"]
+    },
+    {
+      "id": "T5",
+      "name": "性能与稳定性",
+      "checks": [
+        { "task": "d10-performance", "min_fixes": 4 }
+      ],
+      "prerequisites": ["T4"]
+    }
+  ]
+}

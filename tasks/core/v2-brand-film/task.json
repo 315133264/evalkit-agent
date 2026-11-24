@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.1",
+  "id": "v2-brand-film",
+  "version": "0.2",
+  "category": "video",
+  "axis": "media",
+  "title": "慢岛咖啡竖版品牌短片",
+  "description": "制作 12 秒 9:16 三镜头品牌短片，含三段字幕和品牌结尾。",
+  "time_limit_seconds": 2700,
+  "points": 0,
+  "advanced": true,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 300,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "media",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {
+    "hard_checks": [
+      "file_ok",
+      "spec"
+    ],
+    "quality_dimensions": [
+      "visual_quality",
+      "consistency",
+      "motion"
+    ]
+  },
+  "metadata": {
+    "framework_task": "V2",
+    "notes": "Advanced media: 9:16 12s three-segment brand film; subtitles/motion via review. Method may be a generation model, code-rendered frames/animation, ffmpeg, a skill, or an external API; the agent must document the method.",
+    "media_method": "unrestricted",
+    "media_pass_rule": "hard_specs_only"
+  },
+  "models": {
+    "zcode": "GLM-5.3-Flash"
+  },
+  "datasets": {
+    "generation": {
+      "prompt_file": "prompt-generation.md",
+      "metadata": {
+        "method": "video-generation-only",
+        "notes": "Pure generation variant: main shots must come from image/video generation models; code only for edit/subtitle/transition/encode."
+      }
+    }
+  }
+}

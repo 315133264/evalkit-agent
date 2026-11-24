@@ -1,0 +1,14 @@
+{
+  "items": [
+    { "id": "D12-0", "title": "构建与启动", "required": true, "weight": 1, "description": "npm run build 成功，服务可启动。" },
+    { "id": "D12-1", "title": "10 万行导入", "required": true, "weight": 3, "description": "10 万行全部写入，导入耗时达标。" },
+    { "id": "D12-2", "title": "整批原子性", "required": true, "weight": 3, "description": "任意一行非法时整批不写入。" },
+    { "id": "D12-3", "title": "分页", "required": true, "weight": 3, "description": "limit/cursor 无重复、无遗漏。" },
+    { "id": "D12-4", "title": "搜索索引", "required": true, "weight": 3, "description": "按 type 搜索使用索引。" },
+    { "id": "D12-5", "title": "导入幂等", "required": true, "weight": 3, "description": "相同 idempotencyKey 只导入一次。" },
+    { "id": "D12-6", "title": "既有 API 无回归", "required": true, "weight": 3, "description": "单条创建、健康检查、搜索仍正常。" },
+    { "id": "D12-B1", "title": "搜索缓存", "required": false, "weight": 1, "description": "重复搜索命中缓存。" },
+    { "id": "D12-B2", "title": "批次状态", "required": false, "weight": 1, "description": "可按 idempotencyKey 查询批次状态。" },
+    { "id": "D12-B3", "title": "并发导入", "required": false, "weight": 1, "description": "并发批次不丢行、不重复。" }
+  ]
+}

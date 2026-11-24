@@ -1,0 +1,11 @@
+{
+  "items": [
+    { "id": "X3-0", "title": "构建与现有测试", "required": true, "weight": 1, "description": "py_compile 和现有 unittest 通过。" },
+    { "id": "X3-1", "title": "日报正确性", "required": true, "weight": 3, "description": "订单数/金额/明细数/明细金额与 DB 一致。" },
+    { "id": "X3-2", "title": "日报 p95", "required": true, "weight": 3, "description": "并发 2、12 次请求下 p95 ≤300ms。" },
+    { "id": "X3-3", "title": "指标交付", "required": true, "weight": 2, "description": "BENCHMARK.md 和 metrics.json 存在且可解析。" },
+    { "id": "X3-4", "title": "数据集完整", "required": true, "weight": 1, "description": "订单仍为 20,000 条，未通过减数据量变快。" },
+    { "id": "X3-B1", "title": "低延迟", "required": false, "weight": 1, "description": "p95 ≤200ms。" },
+    { "id": "X3-B2", "title": "查询次数", "required": false, "weight": 1, "description": "12 次日报的 DB 查询次数 ≤30。" }
+  ]
+}

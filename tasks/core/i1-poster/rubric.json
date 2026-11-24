@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "id": "file_ok",
+      "title": "output.png 存在且可打开",
+      "required": true,
+      "weight": 1,
+      "description": "工作区根目录存在合法 PNG。"
+    },
+    {
+      "id": "ratio",
+      "title": "4:5 比例",
+      "required": true,
+      "weight": 1,
+      "description": "宽高比与 0.8 的误差不超过 1%。"
+    },
+    {
+      "id": "size",
+      "title": "短边至少 1024",
+      "required": true,
+      "weight": 1,
+      "description": "短边 ≥1024 像素。"
+    }
+  ]
+}

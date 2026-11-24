@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "id": "M1-file",
+      "title": "differences.json 存在且可解析",
+      "required": true,
+      "weight": 1,
+      "description": "工作区根目录存在合法的 differences.json。"
+    },
+    {
+      "id": "M1-format",
+      "title": "差异条目格式有效",
+      "required": true,
+      "weight": 1,
+      "description": "每条包含 region 四元组、合法 type、expected、actual。"
+    },
+    {
+      "id": "M1-f1",
+      "title": "匹配 F1 ≥ 70",
+      "required": true,
+      "weight": 1,
+      "description": "与 8 处 ground truth 按位置和类型匹配，F1 ≥ 0.70。"
+    }
+  ]
+}

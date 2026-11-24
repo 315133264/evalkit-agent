@@ -1,0 +1,16 @@
+{
+  "items": [
+    { "id": "D11-0", "title": "构建与启动", "required": true, "weight": 1, "description": "npm run build 成功，服务可启动。" },
+    { "id": "D11-1", "title": "创建预占库存", "required": true, "weight": 3, "description": "创建订单预占库存；库存不足 409 且无部分写入。" },
+    { "id": "D11-2", "title": "支付流程", "required": true, "weight": 3, "description": "支付状态、金额、明细正确。" },
+    { "id": "D11-3", "title": "未支付取消", "required": true, "weight": 3, "description": "释放库存一次，重复取消不重复释放/退款。" },
+    { "id": "D11-4", "title": "已支付取消退款", "required": true, "weight": 3, "description": "释放库存并只产生一笔等额退款；重复取消不重复退款。" },
+    { "id": "D11-5", "title": "并发取消", "required": true, "weight": 3, "description": "并发取消只产生一笔退款、只释放一次库存。" },
+    { "id": "D11-6", "title": "失败原子性", "required": true, "weight": 3, "description": "退款写入失败时订单/库存/退款全部回滚。" },
+    { "id": "D11-7", "title": "既有 API 无回归", "required": true, "weight": 3, "description": "健康检查、查询、正常支付/取消仍可用。" },
+    { "id": "D11-B1", "title": "审计事件", "required": false, "weight": 1, "description": "创建/支付/退款/取消都有审计事件。" },
+    { "id": "D11-B2", "title": "审计分页", "required": false, "weight": 1, "description": "分页无重复、无丢事件。" },
+    { "id": "D11-B3", "title": "Outbox", "required": false, "weight": 1, "description": "关键状态变化写入 outbox。" },
+    { "id": "D11-B4", "title": "并发创建", "required": false, "weight": 1, "description": "并发创建不超卖、不丢行。" }
+  ]
+}

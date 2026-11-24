@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1",
+  "id": "finance",
+  "description": "Finance domain tasks: reconciliation (fin1).",
+  "tasks": [
+    "fin1-recon"
+  ],
+  "repeats": 1
+}

@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V1 人工校准</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --good: #15803d;
+    --bad: #b91c1c;
+    --warn: #b45309;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 14px/1.55 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  button, input, select, textarea { font: inherit; }
+  .topbar {
+    position: sticky; top: 0; z-index: 20; height: 64px; display: flex; align-items: center;
+    gap: 24px; padding: 0 20px; background: rgba(255,255,255,.96);
+    border-bottom: 1px solid var(--line); backdrop-filter: blur(8px);
+  }
+  .brand { font-weight: 700; font-size: 17px; white-space: nowrap; }
+  .brand .sub { font-weight: 400; color: var(--muted); font-size: 12px; margin-left: 8px; }
+  .tabs { display: flex; gap: 4px; }
+  .tabs button {
+    border: 0; background: transparent; padding: 8px 14px; border-radius: 8px;
+    color: var(--muted); cursor: pointer;
+  }
+  .tabs button.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .progress-wrap { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  .progress { width: 180px; height: 6px; background: #e8edf5; border-radius: 999px; overflow: hidden; }
+  #progress-bar { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  #progress-text { color: var(--muted); font-size: 12px; min-width: 42px; text-align: right; }
+  .layout { display: flex; height: calc(100vh - 64px); }
+  .sidebar {
+    width: 300px; flex: none; overflow-y: auto; border-right: 1px solid var(--line);
+    background: var(--card);
+  }
+  .sidebar-head {
+    padding: 14px 16px 10px; color: var(--muted); font-size: 12px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .04em; display: flex; justify-content: space-between;
+  }
+  .filter-row { padding: 0 14px 10px; }
+  .filter-row select {
+    width: 100%; border: 1px solid var(--line); border-radius: 8px;
+    padding: 6px 8px; background: #fff; color: #475569;
+  }
+  .packet-item {
+    width: 100%; border: 0; border-bottom: 1px solid #f1f3f6; background: transparent;
+    display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; text-align: left;
+    cursor: pointer;
+  }
+  .packet-item:hover { background: #f8fafc; }
+  .packet-item.active { background: var(--accent-soft); }
+  .idx { color: #9ca3af; font-size: 12px; padding-top: 2px; }
+  .item-main { min-width: 0; flex: 1; }
+  .item-title { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item-meta { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #d1d5db; margin-top: 6px; flex: none; }
+  .dot.in_progress { background: #f59e0b; }
+  .dot.labeled { background: #22c55e; }
+  .view { flex: 1; overflow-y: auto; padding: 22px 26px 60px; min-width: 0; }
+  .empty { color: var(--muted); padding: 80px; text-align: center; }
+  .packet-head { margin-bottom: 16px; }
+  .packet-title-row { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .packet-title-row h2 { margin: 0; font-size: 22px; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .badge {
+    display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px;
+    background: #eef2f7; color: #475569; font-size: 12px;
+  }
+  .badge.blue { background: var(--accent-soft); color: var(--accent); }
+  .badge.media { background: #fdf2f8; color: #be185d; }
+  .badge.code { background: #eff6ff; color: #2563eb; }
+  .metrics { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .metric { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; min-width: 96px; }
+  .metric .k { color: var(--muted); font-size: 11px; }
+  .metric .v { font-weight: 700; font-size: 16px; }
+  .columns { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: start; }
+  .content { min-width: 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 14px; overflow: hidden; }
+  .card-head { padding: 12px 16px; border-bottom: 1px solid #f1f3f6; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .card-body { padding: 14px 16px; }
+  .prompt { white-space: pre-wrap; word-break: break-word; font-size: 13px; color: #334155; }
+  details.report { border-top: 1px solid #f1f3f6; }
+  details.report:first-child { border-top: 0; }
+  details.report > summary { cursor: pointer; padding: 10px 16px; font-weight: 600; color: #334155; }
+  details.report > .md { padding: 0 16px 14px; }
+  .md h1, .md h2, .md h3, .md h4 { margin: 16px 0 8px; line-height: 1.3; }
+  .md h1 { font-size: 20px; } .md h2 { font-size: 17px; } .md h3 { font-size: 15px; }
+  .md p { margin: 8px 0; }
+  .md ul, .md ol { margin: 6px 0 10px 22px; padding: 0; }
+  .md li { margin: 3px 0; }
+  .md code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; font-size: 12px; }
+  .md pre, .diff, .json {
+    background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px;
+    overflow: auto; max-height: 520px; font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .md table, table.checks { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+  .md th, .md td, table.checks th, table.checks td { border: 1px solid var(--line); padding: 7px 8px; vertical-align: top; }
+  .md th, table.checks th { background: #f8fafc; text-align: left; }
+  .diff .add { background: #052e1a; color: #86efac; display: block; }
+  .diff .del { background: #3b0a0a; color: #fca5a5; display: block; }
+  .diff .hunk { color: #93c5fd; display: block; }
+  .check-pass { color: var(--good); font-weight: 700; }
+  .check-fail { color: var(--bad); font-weight: 700; }
+  .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .media-item { border: 1px solid var(--line); border-radius: 10px; padding: 8px; background: #fbfdff; }
+  .media-item .label { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+  .media-item img, .media-item video { width: 100%; max-height: 360px; object-fit: contain; border-radius: 6px; background: #0f172a; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: #f1f5f9; color: #475569; border-radius: 999px; padding: 3px 8px; font-size: 11px; }
+  .score-panel {
+    position: sticky; top: 80px; max-height: calc(100vh - 100px); overflow-y: auto;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px;
+  }
+  .score-panel h3 { margin: 0 0 4px; font-size: 16px; }
+  .hint { color: var(--muted); font-size: 12px; margin: 0 0 12px; }
+  .dimension { border-top: 1px solid #f1f3f6; padding: 11px 0; }
+  .dimension:first-of-type { border-top: 0; }
+  .dim-head { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }
+  .dim-head .weight { color: #9ca3af; font-size: 11px; font-weight: 500; }
+  .dim-desc { color: var(--muted); font-size: 12px; margin: 2px 0 8px; }
+  .score-buttons { display: flex; gap: 6px; }
+  .score-buttons button {
+    width: 34px; height: 30px; border: 1px solid var(--line); background: #fff;
+    border-radius: 7px; cursor: pointer; color: #475569;
+  }
+  .score-buttons button:hover { border-color: var(--accent); color: var(--accent); }
+  .score-buttons button.selected { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  .dim-note { width: 100%; margin-top: 7px; border: 1px solid var(--line); border-radius: 7px; padding: 5px 8px; font-size: 12px; }
+  .field { margin-top: 14px; }
+  .field label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 13px; }
+  .field input[type=number], .field select, .field textarea {
+    width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; background: #fff;
+  }
+  .field textarea { min-height: 82px; resize: vertical; }
+  .flags { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; font-size: 12px; }
+  .flags label { display: flex; gap: 6px; align-items: center; font-weight: 400; color: #475569; }
+  .save-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px;
+    padding: 8px 12px; cursor: pointer;
+  }
+  .btn:hover { border-color: #cbd5e1; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .btn.primary:hover { background: #1d4ed8; }
+  .save-status { color: var(--muted); font-size: 12px; margin-left: auto; }
+  .comparison-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .summary-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .summary-card .k { color: var(--muted); font-size: 12px; }
+  .summary-card .v { font-size: 22px; font-weight: 700; margin-top: 2px; }
+  .compare-table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .compare-table th, .compare-table td { border-bottom: 1px solid #f1f3f6; padding: 8px 10px; text-align: left; font-size: 13px; }
+  .compare-table th { background: #f8fafc; color: #475569; }
+  .diff-pos { color: var(--bad); font-weight: 600; }
+  .diff-neg { color: var(--good); font-weight: 600; }
+  .notice { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-bottom: 14px; }
+  .muted { color: var(--muted); }
+  #toast {
+    position: fixed; right: 20px; bottom: 20px; background: #111827; color: #fff;
+    padding: 9px 13px; border-radius: 8px; opacity: 0; transform: translateY(6px);
+    transition: .2s; pointer-events: none; z-index: 50; font-size: 13px;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+  @media (max-width: 1120px) {
+    .columns { grid-template-columns: 1fr; }
+    .score-panel { position: static; max-height: none; }
+    .sidebar { width: 250px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">V1 人工校准<span class="sub">盲评 · 10 代码 + 12 媒体</span></div>
+  <nav class="tabs">
+    <button data-tab="review" class="active">评审</button>
+    <button data-tab="comparison">对比</button>
+    <button data-tab="export">导出</button>
+  </nav>
+  <div class="progress-wrap">
+    <div class="progress"><div id="progress-bar"></div></div>
+    <span id="progress-text">0/12</span>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-head"><span>评审列表</span><span id="status-count"></span></div>
+    <div class="filter-row"><select id="track-filter">
+      <option value="all">全部（代码 + 媒体）</option>
+      <option value="code">只看代码</option>
+      <option value="media">只看媒体</option>
+    </select></div>
+    <div id="packet-list"></div>
+  </aside>
+
+  <section id="review-view" class="view">
+    <div id="empty-state" class="empty">选择左侧条目开始评审</div>
+    <div id="packet-view" hidden>
+      <div class="packet-head">
+        <div class="packet-title-row"><h2 id="p-title"></h2></div>
+        <div id="p-badges" class="badges"></div>
+        <div id="p-metrics" class="metrics"></div>
+      </div>
+      <div class="columns">
+        <div class="content">
+          <div class="card">
+            <div class="card-head">任务说明</div>
+            <div class="card-body"><div id="p-prompt" class="prompt"></div></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span>自动验收</span><span id="p-verification-summary" class="muted"></span></div>
+            <div class="card-body"><div id="p-checks"></div></div>
+          </div>
+          <div class="card">
+            <div class="card-head">交付报告</div>
+            <div id="p-reports"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">代码差异</div>
+            <div class="card-body"><div id="p-diff"></div></div>
+          </div>
+          <div class="card" id="p-media-card" hidden>
+            <div class="card-head">媒体</div>
+            <div class="card-body"><div id="p-media" class="media-grid"></div></div>
+          </div>
+          <div class="card">
+            <div class="card-head">文件清单</div>
+            <div class="card-body"><div id="p-files" class="chips"></div></div>
+          </div>
+        </div>
+
+        <aside class="score-panel">
+          <h3>人工评分</h3>
+          <p class="hint">只评分，不要参考 AI judge。1 = 明显有问题，3 = 达到基线，5 = 很好。</p>
+          <div id="dimensions"></div>
+
+          <div class="field">
+            <label for="overall">总体分（0–100）</label>
+            <input id="overall" type="number" min="0" max="100" step="1" placeholder="例如 85">
+          </div>
+          <div class="field">
+            <label for="recommendation">建议</label>
+            <select id="recommendation">
+              <option value="">未选择</option>
+              <option value="accept">accept</option>
+              <option value="review">review</option>
+              <option value="reject">reject</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>红旗</label>
+            <div id="flags" class="flags"></div>
+          </div>
+          <div class="field">
+            <label for="notes">备注</label>
+            <textarea id="notes" placeholder="关键依据、疑问、需要复核的点"></textarea>
+          </div>
+          <div class="save-row">
+            <button id="save-btn" class="btn primary">保存</button>
+            <button id="next-btn" class="btn">下一条</button>
+            <span id="save-status" class="save-status">未保存</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="comparison-view" class="view" hidden>
+    <div class="notice">此页会显示 AI 分数。建议先完成盲评，再打开对比，避免锚定。</div>
+    <div id="comparison-summary" class="comparison-summary"></div>
+    <div id="comparison-dimensions"></div>
+    <div id="comparison-rows"></div>
+  </section>
+
+  <section id="export-view" class="view" hidden>
+    <div class="card">
+      <div class="card-head">导出人工评分</div>
+      <div class="card-body">
+        <p class="muted">CSV 适合 Excel；JSON 保留完整结构，便于后续重跑 scorecard。</p>
+        <p>
+          <a class="btn" href="/api/export.csv">下载 CSV</a>
+          <a class="btn" href="/api/export.json">下载 JSON</a>
+        </p>
+        <p id="export-status" class="muted"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast"></div>
+<script>
+const state = { manifest: [], currentId: null, packet: null, label: null, saveTimer: null, tab: 'review', track: 'all' };
+
+const el = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function inlineMd(s) {
+  s = esc(s);
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+  return s;
+}
+
+function splitRow(line) {
+  return line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(x => x.trim());
+}
+
+function renderMarkdown(md) {
+  if (!md) return '<p class="muted">无</p>';
+  const lines = md.split(/\r?\n/);
+  let html = '', i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    if (/^```/.test(line.trim())) {
+      const buf = []; i++;
+      while (i < lines.length && !/^```/.test(lines[i].trim())) { buf.push(lines[i]); i++; }
+      i++;
+      html += '<pre><code>' + esc(buf.join('\n')) + '</code></pre>';
+      continue;
+    }
+    let m = line.match(/^(#{1,6})\s+(.*)$/);
+    if (m) { const n = m[1].length; html += `<h${n}>${inlineMd(m[2])}</h${n}>`; i++; continue; }
+    if (line.trim().startsWith('|') && i + 1 < lines.length && /^\s*\|?[\s:|-]+\|/.test(lines[i+1])) {
+      const header = splitRow(line); i += 2; const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) { rows.push(splitRow(lines[i])); i++; }
+      html += '<table><thead><tr>' + header.map(h => `<th>${inlineMd(h)}</th>`).join('') + '</tr></thead><tbody>' +
+        rows.map(r => '<tr>' + r.map(c => `<td>${inlineMd(c)}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
+      continue;
+    }
+    if (/^\s*[-*+]\s+/.test(line)) {
+      const items = [];
+      while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) { items.push(lines[i].replace(/^\s*[-*+]\s+/, '')); i++; }
+      html += '<ul>' + items.map(x => `<li>${inlineMd(x)}</li>`).join('') + '</ul>';
+      continue;
+    }
+    if (/^\s*\d+\.\s+/.test(line)) {
+      const items = [];
+      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) { items.push(lines[i].replace(/^\s*\d+\.\s+/, '')); i++; }
+      html += '<ol>' + items.map(x => `<li>${inlineMd(x)}</li>`).join('') + '</ol>';
+      continue;
+    }
+    if (line.trim() === '') { i++; continue; }
+    const buf = [line]; i++;
+    while (i < lines.length && lines[i].trim() !== '' && !/^(#{1,6}\s|```|\s*[-*+]\s|\s*\d+\.\s|\|)/.test(lines[i])) { buf.push(lines[i]); i++; }
+    html += `<p>${inlineMd(buf.join(' '))}</p>`;
+  }
+  return html;
+}
+
+function renderDiff(text) {
+  if (!text) return '<p class="muted">无差异</p>';
+  return '<pre class="diff">' + text.split('\n').map(line => {
+    let cls = '';
+    if (line.startsWith('+')) cls = 'add';
+    else if (line.startsWith('-')) cls = 'del';
+    else if (line.startsWith('@@')) cls = 'hunk';
+    return `<span class="${cls}">${esc(line)}</span>`;
+  }).join('\n') + '</pre>';
+}
+
+function showToast(text) {
+  const t = el('toast'); t.textContent = text; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function statusLabel(s) { return s === 'labeled' ? '已评' : s === 'in_progress' ? '进行中' : '未评'; }
+
+function visiblePackets() {
+  return state.manifest.filter(p => state.track === 'all' || p.track === state.track);
+}
+
+function renderList() {
+  const list = el('packet-list');
+  const visible = visiblePackets();
+  list.innerHTML = visible.map((p, i) =>
+    `<button class="packet-item ${p.calibration_id === state.currentId ? 'active' : ''}" data-id="${p.calibration_id}">
+      <span class="idx">${String(i+1).padStart(2,'0')}</span>
+      <span class="item-main">
+        <span class="item-title">${esc(p.title)}</span>
+        <span class="item-meta">${esc(p.task_id)} · ${p.track === 'media' ? '媒体' : '代码'} · ${statusLabel(p.status)}</span>
+      </span>
+      <span class="dot ${p.status}"></span>
+    </button>`).join('');
+  list.querySelectorAll('.packet-item').forEach(btn => btn.addEventListener('click', () => selectPacket(btn.dataset.id)));
+  const labeled = state.manifest.filter(p => p.status === 'labeled').length;
+  const visibleLabeled = visible.filter(p => p.status === 'labeled').length;
+  el('progress-text').textContent = `${labeled}/${state.manifest.length}`;
+  el('progress-bar').style.width = `${state.manifest.length ? labeled / state.manifest.length * 100 : 0}%`;
+  el('status-count').textContent = `${visibleLabeled} / ${visible.length}`;
+}
+
+function metric(k, v) { return `<div class="metric"><div class="k">${esc(k)}</div><div class="v">${esc(v ?? '—')}</div></div>`; }
+
+function renderPacket() {
+  const p = state.packet;
+  el('empty-state').hidden = true;
+  el('packet-view').hidden = false;
+  el('p-title').textContent = p.task.title;
+  el('p-badges').innerHTML = [
+    `<span class="badge blue">${esc(p.task.id)}</span>`,
+    `<span class="badge ${p.track === 'media' ? 'media' : 'code'}">${p.track === 'media' ? '媒体' : '代码'}</span>`,
+    `<span class="badge">${esc(p.profile)}</span>`,
+    `<span class="badge">${esc(p.calibration_id)}</span>`
+  ].join('');
+  const hm = p.hard_metrics || {};
+  el('p-metrics').innerHTML = [
+    metric('自动分', hm.task_score ?? '—'),
+    metric('通过', hm.task_pass === true ? '是' : hm.task_pass === false ? '否' : '计分'),
+    metric('状态', hm.outcome ?? '—'),
+    metric('耗时', hm.elapsed_seconds ? `${Math.round(hm.elapsed_seconds / 60)}m` : '—')
+  ].join('');
+  el('p-prompt').textContent = p.task.prompt || '';
+  const ver = p.verification || {};
+  el('p-verification-summary').textContent = `score ${ver.task_score ?? '—'} · ${ver.outcome ?? '—'}`;
+  const checks = ver.checks || [];
+  el('p-checks').innerHTML = checks.length ? `<table class="checks"><thead><tr><th>检查</th><th>结果</th><th>证据/备注</th></tr></thead><tbody>` +
+    checks.map(c => `<tr><td>${esc(c.id)}</td><td class="${c.passed ? 'check-pass' : 'check-fail'}">${c.passed ? '✓' : '✗'}</td>
+      <td><details><summary>${esc((c.notes || '').slice(0, 120))}</summary><pre class="json">${esc(JSON.stringify(c.evidence ?? {}, null, 2))}</pre></details></td></tr>`).join('') + '</tbody></table>'
+    : '<p class="muted">无验收检查</p>';
+
+  const reports = p.reports || {};
+  const names = Object.keys(reports);
+  el('p-reports').innerHTML = names.length ? names.map((name, i) =>
+    `<details class="report" ${i === 0 ? 'open' : ''}><summary>${esc(name)}</summary><div class="md">${renderMarkdown(reports[name])}</div></details>`
+  ).join('') : '<div class="card-body muted">无报告</div>';
+
+  el('p-diff').innerHTML = renderDiff((p.changes || {}).diff || '');
+  const media = p.media || [];
+  el('p-media-card').hidden = media.length === 0;
+  el('p-media').innerHTML = media.map(m => {
+    if (m.kind === 'image') return `<div class="media-item"><div class="label">${esc(m.label)}</div><a href="${m.url}" target="_blank"><img src="${m.url}" alt="${esc(m.label)}"></a></div>`;
+    if (m.kind === 'video') return `<div class="media-item"><div class="label">${esc(m.label)}</div><video src="${m.url}" controls preload="metadata"></video></div>`;
+    return `<div class="media-item"><div class="label">${esc(m.label)}</div><audio src="${m.url}" controls></audio></div>`;
+  }).join('');
+  const files = p.workspace_files || [];
+  el('p-files').innerHTML = files.length ? files.map(f => `<span class="chip">${esc(f)}</span>`).join('') : '<span class="muted">无文件</span>';
+}
+
+const FLAGS = [
+  ['hardcoded', '硬编码'], ['skipped_validation', '跳过校验'], ['test_weakened', '弱化测试'],
+  ['stale_cache', '旧缓存/脏读'], ['api_change', '改 API'], ['overclaim', '过度声明'],
+  ['scope_creep', '范围蔓延'], ['other', '其他']
+];
+
+function labelDims() {
+  if (!state.label.dimensions) state.label.dimensions = {};
+  return state.label.dimensions;
+}
+
+function renderScoring() {
+  const p = state.packet;
+  const label = state.label || (state.label = {});
+  const dims = labelDims();
+  el('dimensions').innerHTML = (p.dimensions || []).map(d => {
+    const cur = dims[d.id] || {};
+    const selected = Number(cur.score || 0);
+    return `<div class="dimension" data-dim="${d.id}">
+      <div class="dim-head"><span>${esc(d.title || d.id)}</span><span class="weight">w${esc(d.weight ?? 1)}</span></div>
+      <div class="dim-desc">${esc(d.description || '')}</div>
+      <div class="score-buttons">${[1,2,3,4,5].map(n => `<button type="button" data-score="${n}" class="${selected === n ? 'selected' : ''}">${n}</button>`).join('')}</div>
+      <input class="dim-note" data-note="${d.id}" placeholder="评分依据（可选）" value="${esc(cur.note || '')}">
+    </div>`;
+  }).join('');
+  el('overall').value = label.overall ?? '';
+  el('recommendation').value = label.recommendation || '';
+  el('notes').value = label.notes || '';
+  const flags = label.red_flags || [];
+  el('flags').innerHTML = FLAGS.map(([id, name]) =>
+    `<label><input type="checkbox" value="${id}" ${flags.includes(id) ? 'checked' : ''}> ${name}</label>`).join('');
+
+  el('dimensions').querySelectorAll('.score-buttons button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const dim = btn.closest('.dimension').dataset.dim;
+      labelDims()[dim] = { ...(labelDims()[dim] || {}), score: Number(btn.dataset.score) };
+      renderScoring(); scheduleSave();
+    });
+  });
+  el('dimensions').querySelectorAll('.dim-note').forEach(input => {
+    input.addEventListener('input', () => {
+      const dim = input.dataset.note;
+      labelDims()[dim] = { ...(labelDims()[dim] || {}), note: input.value };
+      scheduleSave();
+    });
+  });
+  el('overall').oninput = () => { label.overall = el('overall').value === '' ? null : Number(el('overall').value); scheduleSave(); };
+  el('recommendation').onchange = () => { label.recommendation = el('recommendation').value; scheduleSave(); };
+  el('notes').oninput = () => { label.notes = el('notes').value; scheduleSave(); };
+  el('flags').querySelectorAll('input').forEach(cb => {
+    cb.onchange = () => {
+      label.red_flags = Array.from(el('flags').querySelectorAll('input:checked')).map(x => x.value);
+      scheduleSave();
+    };
+  });
+  setSaveStatus('未保存');
+}
+
+function setSaveStatus(text) { el('save-status').textContent = text; }
+
+function hasContent() {
+  const label = state.label || {};
+  const dims = label.dimensions || {};
+  return label.overall != null
+    || Object.values(dims).some(d => d && (d.score != null || (d.note || '').trim()))
+    || Boolean(label.recommendation)
+    || Boolean((label.red_flags || []).length)
+    || Boolean((label.notes || '').trim());
+}
+
+function scheduleSave() {
+  if (!hasContent()) return;
+  setSaveStatus('未保存');
+  clearTimeout(state.saveTimer);
+  state.saveTimer = setTimeout(() => saveLabel(true), 700);
+}
+
+async function saveLabel(silent = false) {
+  if (!state.currentId) return;
+  if (!hasContent()) {
+    if (!silent) showToast('还没有评分内容');
+    return;
+  }
+  const label = state.label || {};
+  const payload = {
+    dimensions: label.dimensions || {},
+    overall: label.overall ?? null,
+    recommendation: label.recommendation || '',
+    red_flags: label.red_flags || [],
+    notes: label.notes || ''
+  };
+  const res = await fetch(`/api/label/${state.currentId}`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload)
+  });
+  if (!res.ok) { showToast('保存失败'); setSaveStatus('保存失败'); return; }
+  const data = await res.json();
+  state.label = data.label;
+  const now = new Date().toLocaleTimeString();
+  setSaveStatus(`已保存 ${now}`);
+  if (!silent) showToast('已保存');
+  await refreshManifest();
+}
+
+async function refreshManifest() {
+  const res = await fetch('/api/manifest');
+  const data = await res.json();
+  state.manifest = data.packets;
+  const cur = state.manifest.find(p => p.calibration_id === state.currentId);
+  if (cur && state.label) cur.status = cur.status || 'in_progress';
+  renderList();
+}
+
+async function selectPacket(id) {
+  if (!id) return;
+  clearTimeout(state.saveTimer);
+  state.currentId = id;
+  history.replaceState(null, '', `#packet=${id}`);
+  const [pRes, lRes] = await Promise.all([
+    fetch(`/api/packet/${id}`), fetch(`/api/label/${id}`)
+  ]);
+  if (!pRes.ok) { showToast('加载失败'); return; }
+  state.packet = await pRes.json();
+  state.label = lRes.ok ? await lRes.json() : {};
+  if (!state.label.dimensions) state.label.dimensions = {};
+  if (!state.label.red_flags) state.label.red_flags = [];
+  renderList();
+  renderPacket();
+  renderScoring();
+  el('review-view').scrollTop = 0;
+}
+
+async function nextPacket() {
+  if (hasContent()) await saveLabel(true);
+  const visible = visiblePackets();
+  const i = visible.findIndex(p => p.calibration_id === state.currentId);
+  const next = visible[(i + 1) % Math.max(visible.length, 1)];
+  if (next) selectPacket(next.calibration_id);
+}
+
+function switchTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  el('review-view').hidden = tab !== 'review';
+  el('comparison-view').hidden = tab !== 'comparison';
+  el('export-view').hidden = tab !== 'export';
+  if (tab === 'comparison') loadComparison();
+  if (tab === 'export') loadExportStatus();
+}
+
+function summaryCard(k, v) { return `<div class="summary-card"><div class="k">${esc(k)}</div><div class="v">${esc(v ?? '—')}</div></div>`; }
+
+async function loadComparison() {
+  const res = await fetch('/api/comparison');
+  const d = await res.json();
+  el('comparison-summary').innerHTML = [
+    summaryCard('已评 run', d.n),
+    summaryCard('总体 MAE', d.mae ?? '—'),
+    summaryCard('AI − 人工偏差', d.bias ?? '—'),
+    summaryCard('±10 内', d.within_10 != null ? `${Math.round(d.within_10 * 100)}%` : '—'),
+    summaryCard('Spearman', d.spearman ?? '—'),
+    summaryCard('建议一致率', d.recommendation_agreement != null ? `${Math.round(d.recommendation_agreement * 100)}%` : '—')
+  ].join('');
+  const dims = d.dimensions || {};
+  const dimRows = Object.entries(dims).map(([id, x]) =>
+    `<tr><td>${esc(x.title)}</td><td>${x.n}</td><td>${x.mae}</td><td>${x.bias}</td></tr>`).join('');
+  el('comparison-dimensions').innerHTML = dimRows
+    ? `<div class="card"><div class="card-head">维度误差</div><div class="card-body"><table class="compare-table"><thead><tr><th>维度</th><th>n</th><th>MAE</th><th>偏差</th></tr></thead><tbody>${dimRows}</tbody></table></div></div>`
+    : '';
+  const rows = d.rows || [];
+  el('comparison-rows').innerHTML = rows.length
+    ? `<div class="card"><div class="card-head">逐 run 对比</div><div class="card-body"><table class="compare-table"><thead><tr><th>任务</th><th>人工</th><th>AI</th><th>AI−人工</th><th>人工建议</th><th>AI 建议</th></tr></thead><tbody>` +
+      rows.map(r => `<tr><td>${esc(r.title)}<div class="muted">${esc(r.calibration_id)}</div></td><td>${r.human_overall}</td><td>${r.ai_overall}</td>
+        <td class="${r.diff > 0 ? 'diff-pos' : r.diff < 0 ? 'diff-neg' : ''}">${r.diff > 0 ? '+' : ''}${r.diff}</td>
+        <td>${esc(r.human_recommendation || '—')}</td><td>${esc(r.ai_recommendation || '—')}</td></tr>`).join('') +
+      '</tbody></table></div></div>'
+    : '<div class="empty">还没有带总体分的人工评分。</div>';
+}
+
+async function loadExportStatus() {
+  const res = await fetch('/api/manifest');
+  const d = await res.json();
+  const labeled = d.packets.filter(p => p.status === 'labeled').length;
+  el('export-status').textContent = `当前已评 ${labeled}/${d.total}。未评的 run 在 CSV 中留空。`;
+}
+
+async function init() {
+  const res = await fetch('/api/manifest');
+  const data = await res.json();
+  state.manifest = data.packets;
+  renderList();
+  document.querySelectorAll('.tabs button').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+  el('track-filter').addEventListener('change', () => {
+    state.track = el('track-filter').value;
+    renderList();
+    const visible = visiblePackets();
+    if (!visible.some(p => p.calibration_id === state.currentId) && visible[0]) {
+      selectPacket(visible[0].calibration_id);
+    }
+  });
+  el('save-btn').addEventListener('click', () => saveLabel(false));
+  el('next-btn').addEventListener('click', nextPacket);
+  const hash = location.hash.match(/packet=(.+)/);
+  const initial = hash && state.manifest.some(p => p.calibration_id === hash[1]) ? hash[1] : state.manifest[0]?.calibration_id;
+  if (initial) selectPacket(initial);
+}
+
+init();
+</script>
+</body>
+</html>

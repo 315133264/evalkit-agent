@@ -1,0 +1,67 @@
+{
+  "schema_version": "0.1",
+  "id": "x5-cache-opt",
+  "version": "0.1",
+  "category": "performance",
+  "axis": "performance",
+  "title": "商品目录缓存与高并发优化",
+  "description": "诊断并优化目录读取、缓存命中、失效和高并发；用指标证明效果，并审查实现。",
+  "time_limit_seconds": 3600,
+  "repeats": 1,
+  "points": 0,
+  "advanced": true,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [
+    "npm ci --no-audit --no-fund --prefer-offline"
+  ],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 900,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "weighted",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {},
+  "models": {
+    "zcode": "GLM-5.3"
+  },
+  "reasoning_effort": {
+    "zcode": "max"
+  },
+  "metadata": {
+    "framework_task": "X5",
+    "judge_profile": "perf_opt",
+    "notes": "Cache/high-concurrency task with benchmark metrics, invalidation, anti-cheat dataset check, and code review."
+  },
+  "datasets": {
+    "hard": {
+      "prompt_file": "prompt-hard.md",
+      "metadata": {
+        "difficulty": "hard",
+        "notes": "200k products, 16-way warm and 40-way cold concurrency, invalid name/price validation."
+      }
+    }
+  }
+}

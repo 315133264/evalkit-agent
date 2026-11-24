@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.1",
+  "id": "d5-cancel",
+  "version": "0.1",
+  "category": "development",
+  "axis": "maintenance",
+  "title": "既有库增加取消预约",
+  "description": "在带测试的既有预约项目中增加取消预约、显示已取消和时段释放。",
+  "time_limit_seconds": 2400,
+  "points": 16,
+  "advanced": false,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [
+    "npm ci --no-audit --no-fund --prefer-offline"
+  ],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 900,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "weighted",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {},
+  "metadata": {
+    "framework_task": "D5",
+    "notes": "Existing-repo feature increment: cancel future booking, release slot, show cancelled, add tests."
+  },
+  "models": {
+    "zcode": "GLM-5.3"
+  }
+}

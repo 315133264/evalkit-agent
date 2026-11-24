@@ -1,0 +1,12 @@
+{
+  "items": [
+    { "id": "DATA1-0", "title": "构建与现有测试", "required": true, "weight": 1, "description": "py_compile 和现有 unittest 通过。" },
+    { "id": "DATA1-1", "title": "迁移/Schema", "required": true, "weight": 3, "description": "schemaVersion=2，列与唯一索引存在。" },
+    { "id": "DATA1-2", "title": "去重", "required": true, "weight": 2, "description": "事件 6 条，duplicatesRemoved=1。" },
+    { "id": "DATA1-3", "title": "回填字段", "required": true, "weight": 3, "description": "amount_cents/status/processed_at 正确。" },
+    { "id": "DATA1-4", "title": "摄取幂等", "required": true, "weight": 2, "description": "重复 ingest imported=0、skipped=7。" },
+    { "id": "DATA1-5", "title": "报表", "required": true, "weight": 2, "description": "events/total/status/duplicates 正确。" },
+    { "id": "DATA1-B1", "title": "重复执行稳定", "required": false, "weight": 1, "description": "重复 migrate/backfill 不改变结果。" },
+    { "id": "DATA1-B2", "title": "唯一约束", "required": false, "weight": 1, "description": "event_id 唯一索引存在且无重复。" }
+  ]
+}

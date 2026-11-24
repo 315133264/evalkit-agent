@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "id": "file_ok",
+      "title": "output.png exists and is a PNG",
+      "required": true,
+      "weight": 1,
+      "description": "The file exists and starts with the PNG signature."
+    },
+    {
+      "id": "dimensions",
+      "title": "512x512 dimensions",
+      "required": true,
+      "weight": 1,
+      "description": "The PNG IHDR chunk reports width 512 and height 512."
+    }
+  ]
+}

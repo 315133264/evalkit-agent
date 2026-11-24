@@ -1,0 +1,7 @@
+{
+  "schema_version": "0.1",
+  "id": "zcode-flash-dev",
+  "description": "D1/D2/D3 rerun on GLM-5.3-Flash for a uniform ZCode baseline.",
+  "tasks": ["d1-booking", "d2-edit-loss", "d3-visual"],
+  "repeats": 1
+}

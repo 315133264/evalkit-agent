@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.1",
+  "id": "hard",
+  "description": "Hard dataset variants for saturation control: X1-X5, WEB1, FIN1, SEC1, D8-D12.",
+  "tasks": [
+    "x1-bug-scope",
+    "web1-feed",
+    "fin1-recon",
+    "sec1-audit",
+    "x5-cache-opt",
+    "x2-open-opt",
+    "x3-perf-opt",
+    "x4-arch-opt",
+    "d8-hardening",
+    "d10-performance",
+    "d9-complex-audit",
+    "d11-orders",
+    "d12-import"
+  ],
+  "repeats": 1
+}

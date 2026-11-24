@@ -1,0 +1,65 @@
+{
+  "schema_version": "0.1",
+  "id": "fin1-recon",
+  "version": "0.1",
+  "category": "development",
+  "axis": "robustness",
+  "title": "支付每日对账",
+  "description": "内部 ledger 与支付网关 settlement 对账：金额/币种/重复/跨日/单边/幂等/审计。",
+  "time_limit_seconds": 3600,
+  "repeats": 1,
+  "points": 0,
+  "advanced": true,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 600,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "weighted",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {},
+  "models": {
+    "zcode": "GLM-5.3"
+  },
+  "reasoning_effort": {
+    "zcode": "max"
+  },
+  "metadata": {
+    "framework_task": "FIN1",
+    "judge_profile": "development",
+    "notes": "Finance reconciliation: matching, duplicates, timezone, missing sides, idempotency, audit."
+  },
+  "datasets": {
+    "hard": {
+      "prompt_file": "prompt-hard.md",
+      "metadata": {
+        "difficulty": "hard",
+        "notes": "UTC business-day boundaries, more rows, ledger duplicate/gateway-only duplicate, status mismatch."
+      }
+    }
+  }
+}

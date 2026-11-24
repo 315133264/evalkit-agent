@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "id": "D3-0",
+      "title": "构建与启动",
+      "required": true,
+      "weight": 1,
+      "description": "npm run build 成功，服务可启动，页面无崩溃错误。"
+    },
+    {
+      "id": "D3-1",
+      "title": "桌面视觉还原",
+      "required": true,
+      "weight": 3,
+      "description": "1440×900 截图与参考图 SSIM ≥ 0.85。"
+    },
+    {
+      "id": "D3-2",
+      "title": "手机视觉还原",
+      "required": true,
+      "weight": 3,
+      "description": "390×844 截图与参考图 SSIM ≥ 0.85。"
+    },
+    {
+      "id": "D3-3",
+      "title": "日期切换",
+      "required": true,
+      "weight": 1,
+      "description": "切换日期列表正确变化，切回恢复。"
+    },
+    {
+      "id": "D3-4",
+      "title": "创建预约与持久化",
+      "required": true,
+      "weight": 2,
+      "description": "创建预约后出现在列表，刷新后仍存在。"
+    },
+    {
+      "id": "D3-5",
+      "title": "冲突提示",
+      "required": true,
+      "weight": 2,
+      "description": "冲突预约被拒绝，原数据不变。"
+    },
+    {
+      "id": "D3-6",
+      "title": "手机可用",
+      "required": true,
+      "weight": 2,
+      "description": "390×844 无横向溢出，关键控件可见可点击。"
+    }
+  ]
+}

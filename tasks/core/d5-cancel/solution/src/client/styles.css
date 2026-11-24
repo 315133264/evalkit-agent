@@ -1,0 +1,31 @@
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #52606d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.booking-actions {
+  display: flex;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.ghost {
+  min-height: 34px;
+  border: 1px solid #cfdad4;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1f6f5c;
+  padding: 4px 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cancelled-at {
+  color: #9aa5b1;
+  font-size: 12px;
+}

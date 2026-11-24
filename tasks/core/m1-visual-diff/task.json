@@ -1,0 +1,57 @@
+{
+  "schema_version": "0.1",
+  "id": "m1-visual-diff",
+  "version": "0.1",
+  "category": "understanding",
+  "axis": "understanding",
+  "title": "图像核对：设计稿 vs 实现稿",
+  "description": "对照两张页面截图，找出恰好 8 处差异并输出结构化 JSON。",
+  "time_limit_seconds": 900,
+  "points": 13,
+  "advanced": false,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 300,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "f1",
+    "rubric_file": "rubric.json",
+    "pass_rule": "threshold",
+    "threshold": 70,
+    "custom_scorer": null
+  },
+  "media": {},
+  "metadata": {
+    "framework_task": "M1",
+    "notes": "8 known visual differences; recall/precision/F1; threshold 70."
+  },
+  "agent_inputs": {
+    "images": [
+      "reference.png",
+      "implementation.png"
+    ]
+  },
+  "models": {
+    "zcode": "GLM-5.3-Flash"
+  }
+}

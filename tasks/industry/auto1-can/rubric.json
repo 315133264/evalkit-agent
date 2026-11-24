@@ -1,0 +1,12 @@
+{
+  "items": [
+    { "id": "AUTO1-0", "title": "构建与现有测试", "required": true, "weight": 1, "description": "py_compile 和现有 unittest 通过。" },
+    { "id": "AUTO1-1", "title": "回绕与排序", "required": true, "weight": 3, "description": "wrapEvents=1、outOfOrder=1，时间线单调。" },
+    { "id": "AUTO1-2", "title": "重复帧", "required": true, "weight": 2, "description": "duplicates=1，frames=13。" },
+    { "id": "AUTO1-3", "title": "信号解码", "required": true, "weight": 3, "description": "speed/brake/steering 样本正确。" },
+    { "id": "AUTO1-4", "title": "丢帧告警", "required": true, "weight": 2, "description": "gap 490ms 告警。" },
+    { "id": "AUTO1-5", "title": "非法帧", "required": true, "weight": 2, "description": "invalid_dlc 和 unknown_id 告警。" },
+    { "id": "AUTO1-B1", "title": "计数一致", "required": false, "weight": 1, "description": "frames/duplicates/wrap/outOfOrder 一致。" },
+    { "id": "AUTO1-B2", "title": "时间线有序", "required": false, "weight": 1, "description": "timeline 严格按时间排序。" }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "items": [
+    { "id": "X4-0", "title": "构建与现有测试", "required": true, "weight": 1, "description": "py_compile 和现有 unittest 通过。" },
+    { "id": "X4-1", "title": "关键流程无回归", "required": true, "weight": 2, "description": "创建/查询/取消流程通过。" },
+    { "id": "X4-2", "title": "架构诊断", "required": true, "weight": 3, "description": "ARCHITECTURE.md ≥5 个问题，含文件/行号和证据。" },
+    { "id": "X4-3", "title": "方案对比", "required": true, "weight": 2, "description": "≥3 个方向，覆盖不同层面。" },
+    { "id": "X4-4", "title": "结构性改进", "required": true, "weight": 2, "description": "至少一个可验证的架构切片落地。" },
+    { "id": "X4-B1", "title": "证据与诚实度", "required": false, "weight": 1, "description": "before/after 证据、实现程度、未完成项写清楚。" }
+  ]
+}

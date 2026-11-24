@@ -1,0 +1,7 @@
+{
+  "schema_version": "0.1",
+  "id": "architecture",
+  "description": "Architecture/refactor/system-level tasks: X4, D9, D13.",
+  "tasks": ["x4-arch-opt", "d9-complex-audit", "d13-legacy"],
+  "repeats": 1
+}

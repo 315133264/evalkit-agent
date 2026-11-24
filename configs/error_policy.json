@@ -1,0 +1,28 @@
+{
+  "classes": {
+    "quota": {
+      "cooldown_seconds": 18000,
+      "state": "blocked",
+      "retryable": true
+    },
+    "auth": {
+      "state": "blocked",
+      "retryable": false,
+      "requires_action": true
+    },
+    "network": {
+      "cooldown_seconds": 300,
+      "state": "blocked",
+      "retryable": true
+    },
+    "evaluator": {
+      "state": "failed",
+      "retryable": false
+    },
+    "service": {
+      "cooldown_seconds": 300,
+      "state": "blocked",
+      "retryable": true
+    }
+  }
+}

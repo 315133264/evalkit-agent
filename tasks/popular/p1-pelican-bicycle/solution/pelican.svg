@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#f6e7c8"/>
+<rect x="0" y="500" width="800" height="100" fill="#d9b98c"/>
+<circle cx="260" cy="470" r="78" fill="none" stroke="#263238" stroke-width="10"/>
+<circle cx="540" cy="470" r="78" fill="none" stroke="#263238" stroke-width="10"/>
+<circle cx="260" cy="470" r="9" fill="#263238"/>
+<circle cx="540" cy="470" r="9" fill="#263238"/>
+<path d="M260 470 L380 360 L500 470 L380 470 Z" fill="none" stroke="#1565c0" stroke-width="12"/>
+<path d="M380 360 L540 470" fill="none" stroke="#1565c0" stroke-width="12"/>
+<path d="M500 470 L520 330" fill="none" stroke="#1565c0" stroke-width="12"/>
+<ellipse cx="390" cy="300" rx="115" ry="85" fill="#fdfdfd" stroke="#37474f" stroke-width="5"/>
+<circle cx="470" cy="235" r="52" fill="#fdfdfd" stroke="#37474f" stroke-width="5"/>
+<circle cx="490" cy="225" r="6" fill="#263238"/>
+<path d="M510 240 L600 265 L510 285 Z" fill="#f9a825" stroke="#b26a00" stroke-width="3"/>
+<path d="M330 285 Q280 250 300 210 Q350 235 365 270" fill="#e3f2fd" stroke="#37474f" stroke-width="4"/>
+<path d="M330 470 L330 530 M350 470 L350 530" stroke="#37474f" stroke-width="8"/>
+<text x="600" y="80" font-family="sans-serif" font-size="30" fill="#263238">Pelican on a bicycle</text>
+</svg>

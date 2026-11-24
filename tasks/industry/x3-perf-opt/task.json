@@ -1,0 +1,65 @@
+{
+  "schema_version": "0.1",
+  "id": "x3-perf-opt",
+  "version": "0.1",
+  "category": "performance",
+  "axis": "performance",
+  "title": "订单日报性能优化",
+  "description": "诊断并优化 2 万订单/6 万明细的日报接口，保持结果正确并用指标证明。",
+  "time_limit_seconds": 3600,
+  "repeats": 1,
+  "points": 0,
+  "advanced": true,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 900,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "weighted",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {},
+  "models": {
+    "zcode": "GLM-5.3"
+  },
+  "reasoning_effort": {
+    "zcode": "max"
+  },
+  "metadata": {
+    "framework_task": "X3",
+    "judge_profile": "perf_opt",
+    "notes": "Report performance task with N+1/lookup/connection overhead; metrics + anti-cheat + code review."
+  },
+  "datasets": {
+    "hard": {
+      "prompt_file": "prompt-hard.md",
+      "metadata": {
+        "difficulty": "hard",
+        "notes": "40k orders/120k items, p95 <=250ms, <=20 queries, create-then-report freshness."
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.1",
+  "id": "p1-pelican-bicycle",
+  "version": "0.1",
+  "category": "image",
+  "axis": "visual",
+  "title": "鹈鹕骑自行车 SVG",
+  "description": "热门 SVG 视觉题：单文件、可渲染、由人评价主体辨识度与完成度。",
+  "time_limit_seconds": 900,
+  "repeats": 1,
+  "points": 0,
+  "advanced": true,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json",
+          "--file",
+          "pelican.svg",
+          "--min-elements",
+          "8"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 120,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "media",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {
+    "hard_checks": [
+      "file_ok",
+      "valid_svg",
+      "viewbox",
+      "elements",
+      "no_external"
+    ],
+    "quality_dimensions": [
+      "recognizability",
+      "composition",
+      "craft"
+    ]
+  },
+  "models": {
+    "zcode": "GLM-5.3-Flash"
+  },
+  "reasoning_effort": {
+    "zcode": "max"
+  },
+  "metadata": {
+    "framework_task": "P1-PELICAN-BICYCLE",
+    "notes": "Popular SVG visual benchmark; hard specs + human quality review."
+  }
+}

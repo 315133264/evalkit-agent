@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1",
+  "id": "media-understanding",
+  "description": "Visual understanding tasks: M1 design-vs-implementation image diff, M2 screen-recording diagnosis.",
+  "tasks": [
+    "m1-visual-diff",
+    "m2-video-diagnosis"
+  ],
+  "repeats": 1
+}

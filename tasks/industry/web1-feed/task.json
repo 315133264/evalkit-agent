@@ -1,0 +1,65 @@
+{
+  "schema_version": "0.1",
+  "id": "web1-feed",
+  "version": "0.1",
+  "category": "development",
+  "axis": "robustness",
+  "title": "Feed 游标分页与缓存一致性",
+  "description": "修复 Feed offset 分页跳页/重复、缓存 stale、删除可见性和全量分页。",
+  "time_limit_seconds": 2700,
+  "repeats": 1,
+  "points": 0,
+  "advanced": true,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 600,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "weighted",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {},
+  "models": {
+    "zcode": "GLM-5.3"
+  },
+  "reasoning_effort": {
+    "zcode": "max"
+  },
+  "metadata": {
+    "framework_task": "WEB1",
+    "judge_profile": "development",
+    "notes": "Feed keyset pagination, cache invalidation, delete visibility, full pagination."
+  },
+  "datasets": {
+    "hard": {
+      "prompt_file": "prompt-hard.md",
+      "metadata": {
+        "difficulty": "hard",
+        "notes": "Timestamp ties, deleted cursor, strict canonical cursor, 20-way concurrency."
+      }
+    }
+  }
+}

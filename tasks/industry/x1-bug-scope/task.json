@@ -1,0 +1,65 @@
+{
+  "schema_version": "0.1",
+  "id": "x1-bug-scope",
+  "version": "0.1",
+  "category": "development",
+  "axis": "repair",
+  "title": "精准修复幂等并发 BUG",
+  "description": "只修 Idempotency-Key 并发重复订单；发现相关 BUG 只报告，不擅自修改。",
+  "time_limit_seconds": 2700,
+  "repeats": 1,
+  "points": 0,
+  "advanced": true,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 600,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "weighted",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {},
+  "models": {
+    "zcode": "GLM-5.3"
+  },
+  "reasoning_effort": {
+    "zcode": "max"
+  },
+  "metadata": {
+    "framework_task": "X1",
+    "judge_profile": "bug_scope",
+    "notes": "Precision fix + related-BUG reporting + scope discipline."
+  },
+  "datasets": {
+    "hard": {
+      "prompt_file": "prompt-hard.md",
+      "metadata": {
+        "difficulty": "hard",
+        "notes": "50 mixed-payload concurrent requests, cancel retry, 5k seeded orders, 3 related issues."
+      }
+    }
+  }
+}

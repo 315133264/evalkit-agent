@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1",
+  "id": "industry",
+  "description": "Cross-cutting industry tasks: X1-X5 + FIN1 + ADS1 + QUANT1 + AUTO1 + SEC1 + WEB1 + DATA1.",
+  "tasks": [
+    "x1-bug-scope",
+    "x2-open-opt",
+    "x3-perf-opt",
+    "x4-arch-opt",
+    "x5-cache-opt",
+    "fin1-recon",
+    "ads1-attribution",
+    "quant1-backtest",
+    "auto1-can",
+    "sec1-audit",
+    "web1-feed",
+    "data1-pipeline"
+  ],
+  "repeats": 1
+}

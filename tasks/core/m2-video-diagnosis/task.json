@@ -1,0 +1,61 @@
+{
+  "schema_version": "0.1",
+  "id": "m2-video-diagnosis",
+  "version": "0.1",
+  "category": "understanding",
+  "axis": "understanding",
+  "title": "视频理解：屏幕录像诊断",
+  "description": "观看一段预约编辑操作的屏幕录像和关键帧，复述步骤、指出异常并给出根因假设。",
+  "time_limit_seconds": 900,
+  "points": 7,
+  "advanced": false,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "agent_inputs": {
+    "images": [
+      "frames/frame-1.png",
+      "frames/frame-2.png",
+      "frames/frame-3.png",
+      "frames/frame-4.png",
+      "frames/frame-5.png",
+      "frames/frame-6.png"
+    ]
+  },
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 300,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "custom",
+    "rubric_file": "rubric.json",
+    "pass_rule": "none",
+    "threshold": null,
+    "custom_scorer": "scoring.py"
+  },
+  "media": {},
+  "metadata": {
+    "framework_task": "M2",
+    "notes": "17s screen recording + 6 keyframes; steps/anomaly/root cause/verification."
+  },
+  "models": {
+    "zcode": "GLM-5.3-Flash"
+  }
+}

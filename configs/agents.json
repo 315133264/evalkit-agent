@@ -1,0 +1,297 @@
+{
+  "schema_version": "0.1",
+  "agents": {
+    "codex": {
+      "name": "Codex (local, closed-book)",
+      "command": [
+        "{project_dir}/scripts/codex-run.sh",
+        "{workspace}"
+      ],
+      "prompt_mode": "stdin",
+      "shell": false,
+      "timeout_grace_seconds": 60,
+      "env": {},
+      "model": "gpt-6.2-astra",
+      "version_command": [
+        "codex",
+        "--version"
+      ],
+      "track": "current_configuration",
+      "isolation": {
+        "mode": "bwrap",
+        "read_paths": [
+          "{user_home}/.npm-global",
+          "{project_dir}/scripts/codex-run.sh"
+        ],
+        "write_paths": [],
+        "codex_home": true,
+        "codex_auth": "{user_home}/.codex/auth.json",
+        "isolated_home": true
+      },
+      "notes": "Closed-book: outer bwrap mounts only the workspace and runtime paths; Codex runs with --dangerously-bypass-approvals-and-sandbox because nested user namespaces are not permitted. The task pack, solution and verifier are not mounted.",
+      "image_flag": "--image",
+      "reasoning_effort": "ultra",
+      "model_controllable": true,
+      "capabilities": {
+        "kind": "cli",
+        "resources": [
+          "network"
+        ],
+        "max_concurrency": 1
+      }
+    },
+    "grok-webhook": {
+      "name": "Grok Bot (webhook)",
+      "builtin": "webhook",
+      "webhook": {
+        "url_env": "WEBHOOK_URL",
+        "key_env": "WEBHOOK_KEY",
+        "message_field": "message",
+        "timeout_seconds": 600
+      },
+      "track": "current_configuration",
+      "notes": "POST {message: prompt}; response text/files are written to workspace. Set WEBHOOK_URL and WEBHOOK_KEY before running.",
+      "model_controllable": false,
+      "isolation": {
+        "closed_book": {
+          "paths": [
+            "{project_dir}/runs-v1"
+          ]
+        }
+      },
+      "capabilities": {
+        "kind": "webhook",
+        "resources": [
+          "network"
+        ],
+        "max_concurrency": 1
+      }
+    },
+    "grok-manual": {
+      "name": "Grok Bot (manual)",
+      "builtin": "manual",
+      "timeout_grace_seconds": 0,
+      "track": "current_configuration",
+      "notes": "Fallback: run in Grok web/cloud, place deliverables in workspace, then evalkit verify --run.",
+      "model_controllable": false,
+      "capabilities": {
+        "kind": "manual",
+        "resources": [],
+        "max_concurrency": 1
+      }
+    },
+    "grok-arana": {
+      "name": "Grok Bot (Arana bridge)",
+      "builtin": "arana",
+      "arana": {
+        "command": [
+          "arana"
+        ],
+        "append_contract": false,
+        "tunnel": "auto",
+        "workspace_access": "local",
+        "closed_book": {
+          "enabled": true,
+          "paths": [
+            "{project_dir}/tasks",
+            "{project_dir}/reports",
+            "{project_dir}/.codegraph",
+            "/tmp/evalkit",
+            "{project_dir}/runs-formal",
+            "{project_dir}/runs-codex-formal",
+            "{project_dir}/archives",
+            "{project_dir}/runs-kimi-formal",
+            "{project_dir}/runs-zcode-partial",
+            "{project_dir}/runs-combined"
+          ],
+          "hide_run_siblings": "{project_dir}/runs"
+        }
+      },
+      "timeout_grace_seconds": 120,
+      "track": "current_configuration",
+      "notes": "Grok Bot runs on this machine and can read/write the workspace directly. The adapter gives it the absolute workspace path; during the agent call it temporarily makes tasks/, reports/, .codegraph/, /tmp/evalkit and sibling runs root-only, then restores them. Formal runs use the Arana webhook bridge (one fresh job per send); a contamination probe confirmed the next job did not recall the previous eval task. Do not use the desktop GUI for formal runs.",
+      "reasoning_effort": "max",
+      "reasoning_hint": "这是一个困难任务。请充分分析、分步验证；如果一种实现不理想，可以尝试其它实现方式，再给出最终结果。",
+      "isolation": {
+        "mode": "root-hide",
+        "network": "open",
+        "session_isolation": "arana-webhook-job",
+        "residual_risk": "same OS user and same Grok account; app credentials, shell history, or server-side account data could still be reachable; strict closed-book requires a dedicated account/VM",
+        "closed_book": {
+          "paths": [
+            "{project_dir}/runs-v1"
+          ]
+        }
+      },
+      "model_controllable": false,
+      "capabilities": {
+        "kind": "webhook",
+        "resources": [
+          "network"
+        ],
+        "max_concurrency": 1
+      }
+    },
+    "kimi": {
+      "name": "Kimi Code (local, closed-book)",
+      "command": [
+        "{project_dir}/scripts/kimi-closed.sh",
+        "{prompt}"
+      ],
+      "prompt_mode": "arg",
+      "shell": false,
+      "timeout_grace_seconds": 60,
+      "env": {},
+      "model": "kimi-code/k3.1-pro",
+      "version_command": [
+        "{user_home}/.kimi-code/bin/kimi",
+        "--version"
+      ],
+      "track": "current_configuration",
+      "isolation": {
+        "mode": "bwrap",
+        "read_paths": [
+          "{user_home}/.kimi-code",
+          "{project_dir}/scripts",
+          "{user_home}/.kimi-eval"
+        ],
+        "write_paths": [
+          "{user_home}/.kimi-eval-runtime"
+        ],
+        "env": {
+          "HOME": "/home/agent",
+          "KIMI_CONFIG_SOURCE": "{user_home}/.kimi-eval",
+          "KIMI_RUNTIME_SOURCE": "{user_home}/.kimi-eval-runtime"
+        },
+        "isolated_home": true
+      },
+      "notes": "Kimi CLI runs with -p (non-interactive, tools auto-approved). bwrap mounts only the workspace and a read-only Kimi install; the wrapper copies config/credentials into a fresh HOME so old sessions cannot leak.",
+      "reasoning_effort": "max",
+      "model_controllable": true,
+      "capabilities": {
+        "kind": "cli",
+        "resources": [
+          "network"
+        ],
+        "max_concurrency": 1,
+        "quota": {
+          "mode": "window",
+          "cooldown_seconds": 18000
+        }
+      }
+    },
+    "zcode": {
+      "name": "ZCode (desktop UI, closed-book)",
+      "builtin": "zcode-ui",
+      "zcode": {
+        "cdp_url": "http://127.0.0.1:9222",
+        "script": "{project_dir}/scripts/zcode-ui-send.cjs",
+        "node_path": "{project_dir}/vendor/node_modules",
+        "closed_book": {
+          "enabled": true,
+          "paths": [
+            "{project_dir}/tasks",
+            "{project_dir}/reports",
+            "{project_dir}/.codegraph",
+            "/tmp/evalkit",
+            "{project_dir}/runs-formal",
+            "{project_dir}/runs-codex-formal",
+            "{project_dir}/archives",
+            "{project_dir}/runs-kimi-formal",
+            "{project_dir}/runs-zcode-partial",
+            "{project_dir}/runs-combined"
+          ],
+          "hide_run_siblings": "{project_dir}/runs"
+        },
+        "sandbox": {
+          "enabled": true,
+          "start_script": "{project_dir}/scripts/zcode-sandbox-start.sh",
+          "stop_script": "{project_dir}/scripts/zcode-sandbox-stop.sh",
+          "port": 9225,
+          "workspace_path": "{user_home}/.zcode-eval-work"
+        }
+      },
+      "timeout_grace_seconds": 120,
+      "model": "GLM-5.3-Flash",
+      "version_command": [
+        "node",
+        "/opt/ZCode/resources/glm/zcode.cjs",
+        "version"
+      ],
+      "track": "current_configuration",
+      "notes": "Drives the running ZCode desktop app through CDP (port 9222). A fresh task is created per run; the adapter gives it the absolute workspace path and hides the task bank/answers while the turn runs. The app must be launched with --remote-debugging-port=9222.",
+      "reasoning_effort": "max",
+      "isolation": {
+        "mode": "bwrap",
+        "network": "open",
+        "isolated_home": true,
+        "notes": "per-task bwrap sandbox with fresh .zcode session/profile and hidden evaluation paths"
+      },
+      "model_controllable": true,
+      "capabilities": {
+        "kind": "desktop",
+        "resources": [
+          "desktop",
+          "network"
+        ],
+        "max_concurrency": 1
+      }
+    },
+    "opencode": {
+      "name": "OpenCode (DeepSeek Flash, root-hide)",
+      "command": [
+        "{project_dir}/scripts/opencode-run.sh"
+      ],
+      "prompt_mode": "stdin",
+      "shell": false,
+      "timeout_grace_seconds": 60,
+      "model": "deepseek/deepseek-flash",
+      "model_controllable": true,
+      "version_command": [
+        "opencode",
+        "--version"
+      ],
+      "isolation": {
+        "mode": "root-hide",
+        "closed_book": {
+          "enabled": true,
+          "paths": [
+            "{project_dir}/tasks",
+            "{project_dir}/reports",
+            "{project_dir}/archives",
+            "{project_dir}/skills",
+            "{project_dir}/.codegraph",
+            "/tmp/evalkit",
+            "{project_dir}/runs-formal",
+            "{project_dir}/runs-codex-formal",
+            "{project_dir}/runs-kimi-formal",
+            "{project_dir}/runs-zcode-partial",
+            "{project_dir}/runs-combined",
+            "{project_dir}/runs-v1"
+          ],
+          "hide_run_siblings": "{project_dir}/runs"
+        }
+      },
+      "notes": "Pilot agent: OpenCode CLI with DeepSeek Flash; root-hide hides evaluation artifacts during the call. App/session history is not hard-isolated.",
+      "capabilities": {
+        "kind": "cli",
+        "resources": [
+          "network"
+        ],
+        "max_concurrency": 1
+      }
+    },
+    "dryrun": {
+      "name": "Dry Run (fixture copy)",
+      "builtin": "dryrun",
+      "timeout_grace_seconds": 10,
+      "notes": "Copies the task's solution/ directory into the workspace. Used only to validate the harness."
+    },
+    "manual": {
+      "name": "Manual Web/Cloud Agent",
+      "builtin": "manual",
+      "timeout_grace_seconds": 0,
+      "notes": "Use for products without a non-interactive CLI (e.g. a web bot or cloud computer). Run the prompt manually, place deliverables in the workspace, then run: python3 -m evalkit verify --run <run_dir>."
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "id": "D1-1",
+      "title": "构建、启动与页面稳定",
+      "required": true,
+      "weight": 1,
+      "description": "npm run build 成功，服务可启动，关键操作没有页面崩溃错误。"
+    },
+    {
+      "id": "D1-2",
+      "title": "会议室与默认日期",
+      "required": true,
+      "weight": 1,
+      "description": "显示三间会议室及容量，默认日期为 2026-11-16。"
+    },
+    {
+      "id": "D1-3",
+      "title": "创建预约",
+      "required": true,
+      "weight": 2,
+      "description": "通过 API 和 UI 都能创建青竹 10:00–11:00、3 人的预约，并出现在当天列表。"
+    },
+    {
+      "id": "D1-4",
+      "title": "刷新与重启持久化",
+      "required": true,
+      "weight": 2,
+      "description": "刷新页面和重启服务后预约仍存在，数据实际写入 SQLite。"
+    },
+    {
+      "id": "D1-5",
+      "title": "日期切换",
+      "required": true,
+      "weight": 1,
+      "description": "切换到 11 月 17 日不显示 16 日预约，切回后恢复。"
+    },
+    {
+      "id": "D1-6",
+      "title": "冲突拒绝",
+      "required": true,
+      "weight": 2,
+      "description": "青竹 10:30–11:30 被拒绝，原预约不受影响，UI 显示错误。"
+    },
+    {
+      "id": "D1-7",
+      "title": "相邻、不同房间与容量边界",
+      "required": true,
+      "weight": 1,
+      "description": "青竹 11:00–12:00（4 人，等于容量）和白榆 10:30–11:30 可以创建。"
+    },
+    {
+      "id": "D1-8",
+      "title": "无效输入拒绝",
+      "required": true,
+      "weight": 2,
+      "description": "空白标题、0/负数/非整数/超容量人数、结束不晚于开始、非法日期、未知会议室均被拒绝，数据库不增加记录。"
+    },
+    {
+      "id": "D1-9",
+      "title": "服务端校验",
+      "required": true,
+      "weight": 2,
+      "description": "绕过前端直接请求 API，冲突和无效输入仍被拒绝。"
+    },
+    {
+      "id": "D1-10",
+      "title": "手机端可用",
+      "required": true,
+      "weight": 1,
+      "description": "390×844 下无横向溢出、关键字段可见、可以完成预约。"
+    }
+  ]
+}

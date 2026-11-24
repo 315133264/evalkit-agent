@@ -1,0 +1,11 @@
+{
+  "items": [
+    { "id": "WEB1-0", "title": "构建与现有测试", "required": true, "weight": 1, "description": "py_compile 和现有 unittest 通过。" },
+    { "id": "WEB1-1", "title": "游标稳定", "required": true, "weight": 3, "description": "插入后旧 cursor 第二页仍为 7/6/5。" },
+    { "id": "WEB1-2", "title": "创建/缓存", "required": true, "weight": 3, "description": "创建后第一页包含新帖，不返回 stale 缓存。" },
+    { "id": "WEB1-3", "title": "删除可见性", "required": true, "weight": 2, "description": "删除后第一页不再包含该帖。" },
+    { "id": "WEB1-4", "title": "全量分页", "required": true, "weight": 2, "description": "无重复、无遗漏。" },
+    { "id": "WEB1-B1", "title": "非法 cursor", "required": false, "weight": 1, "description": "非法 cursor 返回 400。" },
+    { "id": "WEB1-B2", "title": "并发读", "required": false, "weight": 1, "description": "并发读无 5xx。" }
+  ]
+}

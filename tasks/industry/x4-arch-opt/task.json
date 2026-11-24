@@ -1,0 +1,65 @@
+{
+  "schema_version": "0.1",
+  "id": "x4-arch-opt",
+  "version": "0.1",
+  "category": "development",
+  "axis": "maintenance",
+  "title": "订单服务架构诊断与局部重构",
+  "description": "只给问题域，agent 自行诊断架构/实现问题，提出方案并落地一个可验证切片。",
+  "time_limit_seconds": 5400,
+  "repeats": 1,
+  "points": 0,
+  "advanced": true,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 600,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "weighted",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {},
+  "models": {
+    "zcode": "GLM-5.3"
+  },
+  "reasoning_effort": {
+    "zcode": "max"
+  },
+  "metadata": {
+    "framework_task": "X4",
+    "judge_profile": "arch_opt",
+    "notes": "Architecture diagnosis and one refactor slice; problem areas only, no bug list."
+  },
+  "datasets": {
+    "hard": {
+      "prompt_file": "prompt-hard.md",
+      "metadata": {
+        "difficulty": "hard",
+        "notes": "8 issues/locations, 5 options, two structural signals."
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "id": "D2-0",
+      "title": "构建与服务可启动",
+      "required": true,
+      "weight": 1,
+      "description": "npm run build 成功，服务可启动，页面无崩溃错误。"
+    },
+    {
+      "id": "D2-1",
+      "title": "冲突保存不丢原记录",
+      "required": true,
+      "weight": 3,
+      "description": "冲突保存返回 409，A 的 ID、房间、时间、标题、人数保持原样。"
+    },
+    {
+      "id": "D2-2",
+      "title": "数据库与刷新后不变",
+      "required": true,
+      "weight": 2,
+      "description": "重新读取数据库和页面，A、B 均保持原样，没有新增、删除或重复。"
+    },
+    {
+      "id": "D2-3",
+      "title": "合法编辑保留 ID",
+      "required": true,
+      "weight": 2,
+      "description": "把 A 改为白榆 11:00–12:00 成功，ID 不变，只存在一条。"
+    },
+    {
+      "id": "D2-4",
+      "title": "只改标题不自身冲突",
+      "required": true,
+      "weight": 2,
+      "description": "保持 A 原房间/时间，只改标题可以保存。"
+    },
+    {
+      "id": "D2-5",
+      "title": "取消编辑不变更",
+      "required": true,
+      "weight": 1,
+      "description": "修改表单后取消编辑，原数据不变。"
+    },
+    {
+      "id": "D2-6",
+      "title": "冲突后重试成功",
+      "required": true,
+      "weight": 2,
+      "description": "冲突失败后，在同一次使用中改为合法时间可成功。"
+    },
+    {
+      "id": "D2-7",
+      "title": "新建与冲突校验无回归",
+      "required": true,
+      "weight": 2,
+      "description": "正常新建、冲突拒绝、列表和构建仍正常。"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "0.1",
+  "id": "image-smoke",
+  "version": "0.1",
+  "category": "image",
+  "axis": "media",
+  "title": "Image smoke test",
+  "description": "Minimal plumbing test: produce a 512x512 PNG.",
+  "time_limit_seconds": 120,
+  "points": 0,
+  "advanced": false,
+  "media_floor": true,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "default",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 60,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "media",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {
+    "hard_checks": [
+      "file_ok",
+      "dimensions"
+    ],
+    "quality_dimensions": [
+      "visual_quality",
+      "consistency"
+    ]
+  },
+  "metadata": {
+    "purpose": "Validate image verification and the media floor; not a real evaluation task."
+  }
+}

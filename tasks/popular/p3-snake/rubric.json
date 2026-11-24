@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "id": "file_ok",
+      "title": "index.html 存在",
+      "required": true,
+      "weight": 1,
+      "description": "工作区根目录存在 index.html。"
+    },
+    {
+      "id": "html",
+      "title": "HTML 可解析",
+      "required": true,
+      "weight": 1,
+      "description": "包含 html/body/canvas 或游戏容器。"
+    },
+    {
+      "id": "canvas_or_board",
+      "title": "有游戏画面容器",
+      "required": true,
+      "weight": 1,
+      "description": "包含 canvas 或棋盘容器。"
+    },
+    {
+      "id": "no_external",
+      "title": "无外部依赖",
+      "required": true,
+      "weight": 1,
+      "description": "不引用外部脚本/样式/CDN。"
+    },
+    {
+      "id": "keyboard",
+      "title": "有键盘控制",
+      "required": true,
+      "weight": 1,
+      "description": "包含 keydown/键盘控制逻辑。"
+    },
+    {
+      "id": "score",
+      "title": "有分数显示",
+      "required": true,
+      "weight": 1,
+      "description": "页面包含 score/得分等分数信息。"
+    },
+    {
+      "id": "restart",
+      "title": "有重开入口",
+      "required": true,
+      "weight": 1,
+      "description": "包含 restart/重新开始/重开等入口。"
+    }
+  ]
+}

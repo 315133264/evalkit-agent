@@ -1,0 +1,14 @@
+{
+  "items": [
+    { "id": "D13-0", "title": "构建与启动", "required": true, "weight": 1, "description": "npm run build 成功，服务可启动。" },
+    { "id": "D13-1", "title": "迁移旧数据", "required": true, "weight": 3, "description": "规范化表包含正确的订单和明细。" },
+    { "id": "D13-2", "title": "迁移幂等", "required": true, "weight": 3, "description": "重复 migrate 不产生重复数据。" },
+    { "id": "D13-3", "title": "旧 API 兼容", "required": true, "weight": 3, "description": "迁移前后旧格式响应一致。" },
+    { "id": "D13-4", "title": "新订单双写", "required": true, "weight": 3, "description": "新订单同时写入新旧结构。" },
+    { "id": "D13-5", "title": "取消双写/事件", "required": true, "weight": 3, "description": "取消更新新旧状态并产生事件。" },
+    { "id": "D13-6", "title": "回滚保留旧数据", "required": true, "weight": 3, "description": "rollback 删除新结构但旧数据/API 仍可用。" },
+    { "id": "D13-B1", "title": "迁移状态", "required": false, "weight": 1, "description": "提供迁移状态查询。" },
+    { "id": "D13-B2", "title": "迁移记录", "required": false, "weight": 1, "description": "记录每次迁移的开始/结束/数量。" },
+    { "id": "D13-B3", "title": "回滚不丢旧数据", "required": false, "weight": 1, "description": "回滚后新订单仍可从旧 API 读取。" }
+  ]
+}

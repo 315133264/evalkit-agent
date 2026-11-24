@@ -1,0 +1,108 @@
+{
+  "schema_version": "0.2",
+  "run_id": null,
+  "config_id": null,
+  "candidate": null,
+  "track": "current_configuration",
+  "task_id": null,
+  "task_version": "0.2",
+  "task_points": null,
+  "repeat_index": null,
+  "seed": null,
+  "dataset": null,
+  "input_manifest_sha256": null,
+  "grader_version": null,
+  "environment_id": null,
+  "workspace_hash_before": null,
+  "workspace_hash_after": null,
+  "db_rows_before": null,
+  "db_rows_after": null,
+  "started_at": null,
+  "stopped_at": null,
+  "time_limit_seconds": null,
+  "elapsed_seconds": null,
+  "first_green_seconds": null,
+  "approval_wait_seconds": null,
+  "observable_queue_seconds": null,
+  "outcome": null,
+  "task_pass": null,
+  "task_score": null,
+  "critical_failures": [],
+  "task_metrics": {
+    "fixes_fixed": null,
+    "fixes_total": null
+  },
+  "assistance": "none",
+  "human_actions": {
+    "approval_count": null,
+    "technical_hint_count": null,
+    "takeover_count": null,
+    "active_minutes": null,
+    "waiting_seconds": null,
+    "notes": null
+  },
+  "acceptance": [
+    {
+      "id": null,
+      "required": null,
+      "weight": null,
+      "passed": null,
+      "evidence_path": null,
+      "notes": null
+    }
+  ],
+  "media": {
+    "first_candidate_passed": null,
+    "final_delivery_passed": null,
+    "hard_pass": null,
+    "floor_contribution": null,
+    "generated_image_count": null,
+    "generated_video_count": null,
+    "source_video_seconds": null,
+    "failed_generation_requests": null,
+    "unknown_generation_requests": [],
+    "generation_models": [],
+    "seed_if_available": null,
+    "postprocessing": null
+  },
+  "blind_scores": [
+    {
+      "reviewer_id": null,
+      "anonymous_artifact_id": null,
+      "artifact_type": null,
+      "visual_quality_1_to_5": null,
+      "consistency_1_to_5": null,
+      "motion_1_to_5": null,
+      "notes": null
+    }
+  ],
+  "maintainability_1_to_5": null,
+  "cost": {
+    "currency": null,
+    "known_total": null,
+    "estimate_type": null,
+    "model_cost": null,
+    "media_cost": null,
+    "subagent_cost": null,
+    "other_cost": null,
+    "unknown_components": [],
+    "subscription_usage_notes": null
+  },
+  "artifacts": {
+    "transcript_path": null,
+    "patch_path": null,
+    "source_media_paths": [],
+    "final_output_paths": [],
+    "acceptance_report_path": null,
+    "pre_assistance_snapshot_path": null
+  },
+  "actual_models": [],
+  "model_observed": null,
+  "model_drift": null,
+  "subagent_count": null,
+  "failure_reason": null,
+  "environment_limitations": null,
+  "invalidated_reason": null,
+  "supersedes_run_id": null,
+  "notes": null
+}

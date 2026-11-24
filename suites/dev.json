@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.1",
+  "id": "dev-core-built",
+  "description": "Currently built development tasks: D1 scaffold, D2 bugfix, D3 visual, D5 feature increment, D8 hardening.",
+  "tasks": [
+    "d1-booking",
+    "d2-edit-loss",
+    "d3-visual",
+    "d5-cancel",
+    "d8-hardening"
+  ],
+  "repeats": 1
+}

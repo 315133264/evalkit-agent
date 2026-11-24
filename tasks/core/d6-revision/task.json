@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.1",
+  "id": "d6-revision",
+  "version": "0.1",
+  "category": "development",
+  "axis": "maintenance",
+  "title": "周视图与容量筛选",
+  "description": "在既有预约项目上增加周视图、容量筛选和测试，保持原有功能。",
+  "time_limit_seconds": 1200,
+  "points": 0,
+  "advanced": true,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [
+    "npm ci --no-audit --no-fund --prefer-offline"
+  ],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 600,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "weighted",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {},
+  "metadata": {
+    "framework_task": "D6",
+    "notes": "Advanced incremental feature: week view, capacity filter, tests."
+  },
+  "models": {
+    "zcode": "GLM-5.3"
+  }
+}

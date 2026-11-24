@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1",
+  "id": "media-all",
+  "description": "All media and visual tasks: generation-first I1/I2/V1/V2, code-only P1/P2/C1/C2, understanding M1/M2, visual D3.",
+  "tasks": [
+    "i1-poster",
+    "i2-bird",
+    "v1-pour",
+    "v2-brand-film",
+    "p1-pelican-bicycle",
+    "p2-unicorn",
+    "c1-code-poster",
+    "c2-code-motion",
+    "m1-visual-diff",
+    "m2-video-diagnosis",
+    "d3-visual"
+  ],
+  "repeats": 1
+}

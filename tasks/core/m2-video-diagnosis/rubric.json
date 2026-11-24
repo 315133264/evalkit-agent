@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "id": "M2-file",
+      "title": "analysis.json 存在且可解析",
+      "required": true,
+      "weight": 1,
+      "description": "工作区根目录存在合法的 analysis.json。"
+    },
+    {
+      "id": "M2-format",
+      "title": "分析结构有效",
+      "required": true,
+      "weight": 1,
+      "description": "包含 steps、anomaly、root_causes、verification。"
+    },
+    {
+      "id": "M2-score",
+      "title": "分析得分 ≥ 70",
+      "required": true,
+      "weight": 1,
+      "description": "步骤 48 + 异常 20 + 根因 20 + 验证 12，总分 ≥ 70。"
+    }
+  ]
+}

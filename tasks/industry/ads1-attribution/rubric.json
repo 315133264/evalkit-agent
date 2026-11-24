@@ -1,0 +1,12 @@
+{
+  "items": [
+    { "id": "ADS1-0", "title": "构建与现有测试", "required": true, "weight": 1, "description": "py_compile 和现有 unittest 通过。" },
+    { "id": "ADS1-1", "title": "事件去重", "required": true, "weight": 2, "description": "重复 event_id 只计一次，duplicates=1。" },
+    { "id": "ADS1-2", "title": "点击窗口", "required": true, "weight": 3, "description": "u2 窗口外点击不归因；点击窗口内正确归因。" },
+    { "id": "ADS1-3", "title": "曝光窗口/优先级", "required": true, "weight": 3, "description": "u9 窗口外曝光不归因；u8 点击优先于晚曝光。" },
+    { "id": "ADS1-4", "title": "活动汇总", "required": true, "weight": 2, "description": "C1/C2 conversions/revenue 正确。" },
+    { "id": "ADS1-5", "title": "预算/超投", "required": true, "weight": 2, "description": "spend/budget/overdelivery 正确。" },
+    { "id": "ADS1-6", "title": "未归因", "required": true, "weight": 1, "description": "unattributed conversions/revenue 正确。" },
+    { "id": "ADS1-B1", "title": "总量一致", "required": false, "weight": 1, "description": "attributed+unattributed = 唯一转化总数/总收入。" }
+  ]
+}

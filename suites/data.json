@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1",
+  "id": "data",
+  "description": "Data pipeline schema/backfill task (DATA1).",
+  "tasks": [
+    "data1-pipeline"
+  ],
+  "repeats": 1
+}

@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "id": "file_exists",
+      "title": "hello.txt exists",
+      "required": true,
+      "weight": 1,
+      "description": "The agent created hello.txt in the workspace."
+    },
+    {
+      "id": "content",
+      "title": "Content is exact",
+      "required": true,
+      "weight": 2,
+      "description": "hello.txt contains exactly 'hello eval' after trimming trailing whitespace."
+    }
+  ]
+}

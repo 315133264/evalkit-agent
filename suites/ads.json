@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1",
+  "id": "ads",
+  "description": "Advertising attribution task (ADS1).",
+  "tasks": [
+    "ads1-attribution"
+  ],
+  "repeats": 1
+}

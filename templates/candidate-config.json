@@ -1,0 +1,60 @@
+{
+  "schema_version": "0.2",
+  "config_id": null,
+  "candidate": null,
+  "product_version": null,
+  "entrypoint": null,
+  "entrypoint_type": null,
+  "track": "current_configuration",
+  "frozen_at": null,
+  "main_model": null,
+  "reasoning_setting": null,
+  "automatic_routing": null,
+  "model_visibility_notes": null,
+  "tools": {
+    "browser": null,
+    "skills": [],
+    "mcp_servers": [],
+    "plugins": [],
+    "image_service": null,
+    "image_model": null,
+    "video_service": null,
+    "video_model": null
+  },
+  "subagents": {
+    "enabled": null,
+    "policy": null
+  },
+  "permissions": null,
+  "environment": {
+    "os": null,
+    "runtime_versions": {},
+    "hardware": null,
+    "network": null,
+    "timezone": "Asia/Shanghai",
+    "locale": "zh-CN"
+  },
+  "memory_reset": {
+    "enabled": null,
+    "method": null,
+    "limitations": null
+  },
+  "subscription": null,
+  "pricing_model": null,
+  "setup_minutes": null,
+  "preflight": {
+    "authenticated": null,
+    "workspace_ready": null,
+    "browser_ready": null,
+    "image_access": null,
+    "video_access": null
+  },
+  "media_money_caps": {
+    "currency": null,
+    "I1": null,
+    "I2": null,
+    "V1": null,
+    "V2": null
+  },
+  "notes": null
+}

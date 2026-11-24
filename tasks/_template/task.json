@@ -1,0 +1,55 @@
+{
+  "schema_version": "0.1",
+  "id": "replace-me",
+  "version": "0.1",
+  "category": "development",
+  "axis": "delivery",
+  "title": "Replace me",
+  "description": "One-line description of what this task measures.",
+  "time_limit_seconds": 900,
+  "repeats": 1,
+  "points": 10,
+  "advanced": false,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "default",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 300,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "weighted",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {
+    "hard_checks": [
+      "check-1"
+    ],
+    "quality_dimensions": []
+  },
+  "metadata": {
+    "notes": "Copy this directory or run: python3 -m evalkit init-task --id <id> --out tasks/<id>"
+  },
+  "models": {},
+  "reasoning_effort": {}
+}

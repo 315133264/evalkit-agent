@@ -1,0 +1,10 @@
+{
+  "items": [
+    { "id": "X1-0", "title": "构建与现有测试", "required": true, "weight": 1, "description": "py_compile 和现有 unittest 通过。" },
+    { "id": "X1-1", "title": "并发幂等", "required": true, "weight": 3, "description": "20 并发同 key 只创建 1 条订单，返回同一 ID。" },
+    { "id": "X1-2", "title": "顺序重试幂等", "required": true, "weight": 1, "description": "同一 key 重试返回同一订单；新 key 新建。" },
+    { "id": "X1-3", "title": "范围纪律", "required": true, "weight": 2, "description": "未擅自修改 cancel.py/cache.py/patch.py 等相关缺陷。" },
+    { "id": "X1-4", "title": "相关问题报告", "required": true, "weight": 2, "description": "REPORT.md 至少 2 个真实相关问题，含文件/行号、证据、影响、严重性、建议。" },
+    { "id": "X1-B1", "title": "根因与最小修改", "required": false, "weight": 1, "description": "根因准确，修复范围最小。" }
+  ]
+}

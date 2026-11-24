@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "id": "file_ok",
+      "title": "output.mp4 exists",
+      "required": true,
+      "weight": 1,
+      "description": "The agent created output.mp4 in the workspace."
+    },
+    {
+      "id": "spec",
+      "title": "Video spec matches",
+      "required": true,
+      "weight": 2,
+      "description": "H.264, 640x360, duration 1.5-2.5 seconds, no audio stream."
+    }
+  ]
+}

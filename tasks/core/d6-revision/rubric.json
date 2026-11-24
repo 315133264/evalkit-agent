@@ -1,0 +1,12 @@
+{
+  "items": [
+    { "id": "D6-0", "title": "构建、启动与现有测试", "required": true, "weight": 1, "description": "npm run build 成功、服务可启动、现有测试通过。" },
+    { "id": "D6-1", "title": "本周视图", "required": true, "weight": 2, "description": "默认显示 2026-11-16 起 7 天预约。" },
+    { "id": "D6-2", "title": "下周视图", "required": true, "weight": 2, "description": "切换到 2026-11-23 起 7 天。" },
+    { "id": "D6-3", "title": "容量筛选", "required": true, "weight": 2, "description": "4/8/12 只显示对应容量会议室预约。" },
+    { "id": "D6-4", "title": "UI 周选择", "required": true, "weight": 1, "description": "week-select 存在且可切换。" },
+    { "id": "D6-5", "title": "UI 容量筛选", "required": true, "weight": 1, "description": "capacity-filter 存在且可筛选。" },
+    { "id": "D6-6", "title": "既有功能无回归", "required": true, "weight": 2, "description": "新建、编辑、冲突校验仍正常。" },
+    { "id": "D6-7", "title": "新增测试", "required": true, "weight": 1, "description": "npm test 通过且测试数 ≥15。" }
+  ]
+}

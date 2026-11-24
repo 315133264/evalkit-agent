@@ -1,0 +1,9 @@
+{
+  "items": [
+    { "id": "window_file", "title": "window.png 存在且可打开", "required": true, "weight": 1, "description": "窗边图合法 PNG。" },
+    { "id": "beach_file", "title": "beach.png 存在且可打开", "required": true, "weight": 1, "description": "海边图合法 PNG。" },
+    { "id": "tree_file", "title": "tree.png 存在且可打开", "required": true, "weight": 1, "description": "树下图合法 PNG。" },
+    { "id": "square", "title": "三张均为方形", "required": true, "weight": 1, "description": "三张宽高相等。" },
+    { "id": "size", "title": "短边至少 1024", "required": true, "weight": 1, "description": "三张短边 ≥1024。" }
+  ]
+}

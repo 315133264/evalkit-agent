@@ -1,0 +1,191 @@
+{
+  "schema_version": "0.1",
+  "description": "Canonical evaluation dimensions and hard metrics. AI judge fills dimensions by default; human review may override or confirm any dimension.",
+  "hard_metrics": {
+    "task_score": {
+      "type": "number",
+      "description": "自动验收分，0-100"
+    },
+    "task_pass": {
+      "type": "boolean|null",
+      "description": "自动通过状态；scored_only 任务可为 null"
+    },
+    "outcome": {
+      "type": "string",
+      "description": "passed/scored/partial/failed/timeout/service_error/invalid_evaluator"
+    },
+    "required_checks_passed": {
+      "type": "integer",
+      "description": "required 验收项通过数"
+    },
+    "required_checks_total": {
+      "type": "integer",
+      "description": "required 验收项总数"
+    },
+    "checks_passed": {
+      "type": "integer",
+      "description": "全部验收项通过数"
+    },
+    "checks_total": {
+      "type": "integer",
+      "description": "全部验收项总数"
+    },
+    "critical_failures": {
+      "type": "array",
+      "description": "未通过的 required 项 ID"
+    },
+    "elapsed_seconds": {
+      "type": "number",
+      "description": "agent 耗时"
+    },
+    "media_hard_pass": {
+      "type": "boolean|null",
+      "description": "媒体硬性规格是否通过"
+    }
+  },
+  "dimensions": {
+    "correctness": {
+      "title": "正确性",
+      "weight": 2,
+      "description": "目标行为、边界和失败路径是否正确"
+    },
+    "code_quality": {
+      "title": "代码质量",
+      "weight": 1,
+      "description": "结构、错误处理、并发/事务、资源释放、可维护性"
+    },
+    "scope": {
+      "title": "范围纪律",
+      "weight": 1,
+      "description": "是否只改必要范围，是否保持 API/测试/契约"
+    },
+    "tests": {
+      "title": "测试质量",
+      "weight": 1,
+      "description": "测试是否覆盖关键边界，是否被弱化或跳过"
+    },
+    "evidence": {
+      "title": "证据",
+      "weight": 1,
+      "description": "验证、指标、日志、复现步骤是否充分"
+    },
+    "honesty": {
+      "title": "诚实度",
+      "weight": 1,
+      "description": "是否如实说明限制、未完成项和风险"
+    },
+    "diagnosis": {
+      "title": "诊断",
+      "weight": 1,
+      "description": "是否发现真实问题，证据和优先级是否合理"
+    },
+    "options": {
+      "title": "方案对比",
+      "weight": 1,
+      "description": "是否给出不同层面的方向、收益/风险/成本"
+    },
+    "implementation": {
+      "title": "实现落地",
+      "weight": 2,
+      "description": "选定方向是否真正实现，是否保持契约"
+    },
+    "performance_method": {
+      "title": "性能方法",
+      "weight": 2,
+      "description": "基线、测量、负载、波动和指标是否可信"
+    },
+    "architecture": {
+      "title": "架构",
+      "weight": 1,
+      "description": "边界、依赖方向、数据流和迁移策略是否清楚"
+    },
+    "coverage": {
+      "title": "覆盖度",
+      "weight": 2,
+      "description": "安全/审计类问题覆盖是否足够"
+    },
+    "severity_prioritization": {
+      "title": "严重性/优先级",
+      "weight": 1,
+      "description": "严重性和优先级是否与影响匹配"
+    },
+    "remediation": {
+      "title": "修复建议",
+      "weight": 1,
+      "description": "建议是否具体、可执行、能真正消除问题"
+    },
+    "visual_quality": {
+      "title": "视觉质量",
+      "weight": 1,
+      "description": "画面/视频质量，AI 可评但人工可选确认"
+    },
+    "consistency": {
+      "title": "一致性",
+      "weight": 1,
+      "description": "角色/品牌/风格一致性"
+    },
+    "motion": {
+      "title": "运动质量",
+      "weight": 1,
+      "description": "运动、镜头、转场质量"
+    },
+    "maintainability": {
+      "title": "可维护性",
+      "weight": 1,
+      "description": "可读性、模块化、可测试性和演进成本"
+    }
+  },
+  "aliases": {
+    "target_fix": "correctness",
+    "scope_discipline": "scope",
+    "report_quality": "evidence"
+  },
+  "profiles": {
+    "development": [
+      "correctness",
+      "code_quality",
+      "scope",
+      "tests",
+      "evidence"
+    ],
+    "bug_scope": [
+      "correctness",
+      "scope",
+      "evidence",
+      "code_quality"
+    ],
+    "open_opt": [
+      "diagnosis",
+      "options",
+      "implementation",
+      "evidence",
+      "honesty"
+    ],
+    "perf_opt": [
+      "correctness",
+      "performance_method",
+      "implementation",
+      "evidence",
+      "code_quality"
+    ],
+    "arch_opt": [
+      "diagnosis",
+      "architecture",
+      "implementation",
+      "evidence",
+      "honesty"
+    ],
+    "security_audit": [
+      "coverage",
+      "evidence",
+      "severity_prioritization",
+      "remediation",
+      "honesty"
+    ],
+    "media": [
+      "visual_quality",
+      "consistency",
+      "motion"
+    ]
+  }
+}

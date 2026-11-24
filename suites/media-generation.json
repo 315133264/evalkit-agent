@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1",
+  "id": "media-generation",
+  "description": "Generation-first media tasks: I1/I2 image generation and V1/V2 video generation. Prompts allow code fallback; use the code suites for code-only evaluation.",
+  "tasks": [
+    "i1-poster",
+    "i2-bird",
+    "v1-pour",
+    "v2-brand-film"
+  ],
+  "repeats": 1
+}

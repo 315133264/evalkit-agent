@@ -1,0 +1,57 @@
+{
+  "schema_version": "0.1",
+  "id": "video-smoke",
+  "version": "0.1",
+  "category": "video",
+  "axis": "media",
+  "title": "Video smoke test",
+  "description": "Minimal plumbing test: produce a 2 second 640x360 H.264 MP4.",
+  "time_limit_seconds": 120,
+  "points": 0,
+  "advanced": false,
+  "media_floor": true,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "default",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 120,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "media",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {
+    "hard_checks": [
+      "file_ok",
+      "spec"
+    ],
+    "quality_dimensions": [
+      "visual_quality",
+      "consistency",
+      "motion"
+    ]
+  },
+  "metadata": {
+    "purpose": "Validate video verification with ffprobe; not a real evaluation task."
+  }
+}

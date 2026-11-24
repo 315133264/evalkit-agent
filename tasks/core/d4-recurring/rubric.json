@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "id": "D4-0",
+      "title": "构建与启动",
+      "required": true,
+      "weight": 1,
+      "description": "npm run build 成功，服务可启动，页面无崩溃错误。"
+    },
+    {
+      "id": "D4-1",
+      "title": "重复 3 次日期准确",
+      "required": true,
+      "weight": 3,
+      "description": "青竹 11-16 10:00–11:00 重复 3 次生成 11-16、11-23、11-30 三条。"
+    },
+    {
+      "id": "D4-2",
+      "title": "2/4 次与跨月",
+      "required": true,
+      "weight": 2,
+      "description": "2 次数量准确；4 次包含 12-07。"
+    },
+    {
+      "id": "D4-3",
+      "title": "字段、ID 与持久化",
+      "required": true,
+      "weight": 2,
+      "description": "每条房间、时间、标题、人数正确，ID 不同，SQLite 中存在。"
+    },
+    {
+      "id": "D4-4",
+      "title": "整批冲突与全部日期",
+      "required": true,
+      "weight": 3,
+      "description": "白榆重复 4 次返回 409，conflicts 包含 11-23、11-30。"
+    },
+    {
+      "id": "D4-5",
+      "title": "失败无部分写入",
+      "required": true,
+      "weight": 3,
+      "description": "冲突失败后 11-16/12-07 无新记录，初始记录不变。"
+    },
+    {
+      "id": "D4-6",
+      "title": "相邻允许",
+      "required": true,
+      "weight": 2,
+      "description": "白榆 11:00–12:00 重复 4 次可以全部创建。"
+    },
+    {
+      "id": "D4-7",
+      "title": "服务端原子性",
+      "required": true,
+      "weight": 2,
+      "description": "绕过前端直接调用 API，冲突仍整批失败，SQLite 无部分写入。"
+    },
+    {
+      "id": "D4-8",
+      "title": "单次模式与无回归",
+      "required": true,
+      "weight": 1,
+      "description": "repeatCount=1 正常创建一条；原有校验和列表仍正常。"
+    },
+    {
+      "id": "D4-9",
+      "title": "前端重复选择",
+      "required": true,
+      "weight": 1,
+      "description": "页面存在 repeat-select，可选择 1–4。"
+    }
+  ]
+}

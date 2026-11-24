@@ -1,0 +1,24 @@
+{
+  "judge": {
+    "name": "Codex judge",
+    "command": [
+      "codex",
+      "exec",
+      "--ignore-user-config",
+      "--ephemeral",
+      "--skip-git-repo-check",
+      "--dangerously-bypass-approvals-and-sandbox",
+      "-C",
+      "/tmp/evalkit-judge",
+      "-m",
+      "gpt-6-astra",
+      "-c",
+      "model_reasoning_effort=max",
+      "-"
+    ],
+    "prompt_mode": "stdin",
+    "timeout_seconds": 900,
+    "model": "gpt-6-astra",
+    "cwd": "/tmp/evalkit-judge"
+  }
+}

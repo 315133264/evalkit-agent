@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "id": "file_ok",
+      "title": "output.mp4 存在且可播放",
+      "required": true,
+      "weight": 1,
+      "description": "工作区根目录存在可被 ffprobe 读取的 MP4。"
+    },
+    {
+      "id": "spec",
+      "title": "视频规格",
+      "required": true,
+      "weight": 2,
+      "description": "16:9、5.0–6.5 秒、短边 ≥720、H.264、静音。"
+    }
+  ]
+}

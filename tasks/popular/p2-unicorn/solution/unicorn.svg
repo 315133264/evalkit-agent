@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff3ff"/><stop offset="1" stop-color="#fff4d6"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#sky)"/>
+<rect y="450" width="800" height="150" fill="#8bc34a"/>
+<circle cx="680" cy="90" r="48" fill="#ffd54f"/>
+<ellipse cx="360" cy="360" rx="155" ry="95" fill="#ffffff" stroke="#455a64" stroke-width="5"/>
+<ellipse cx="505" cy="275" rx="70" ry="75" fill="#ffffff" stroke="#455a64" stroke-width="5"/>
+<path d="M520 235 L555 120 L580 245 Z" fill="#ffd54f" stroke="#c49000" stroke-width="4"/>
+<path d="M440 280 Q500 250 540 275 Q520 320 470 320" fill="#f8bbd0"/>
+<path d="M545 290 Q610 300 600 350" fill="none" stroke="#f8bbd0" stroke-width="16"/>
+<circle cx="535" cy="265" r="7" fill="#263238"/>
+<path d="M250 380 L220 500 M300 400 L290 520 M430 420 L440 530 M480 410 L500 530" stroke="#455a64" stroke-width="14" fill="none"/>
+<path d="M280 330 Q330 300 390 330" fill="none" stroke="#ce93d8" stroke-width="18"/>
+<text x="250" y="80" font-family="sans-serif" font-size="30" fill="#455a64">Unicorn</text>
+</svg>

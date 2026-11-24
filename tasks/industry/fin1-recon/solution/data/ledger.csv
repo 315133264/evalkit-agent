@@ -1,0 +1,8 @@
+txn_id,order_id,type,amount,currency,occurred_at,status
+txn-1,ord-1,payment,1000,CNY,2026-11-16T10:00:00+08:00,succeeded
+txn-2,ord-2,payment,2000,CNY,2026-11-16T11:00:00+08:00,succeeded
+txn-3,ord-3,refund,500,CNY,2026-11-16T12:00:00+08:00,succeeded
+txn-4,ord-4,payment,1500,CNY,2026-11-16T13:00:00+08:00,succeeded
+txn-5,ord-5,payment,800,USD,2026-11-16T14:00:00+08:00,succeeded
+txn-6,ord-6,payment,700,CNY,2026-11-16T15:00:00+08:00,succeeded
+txn-7,ord-7,payment,300,CNY,2026-11-17T00:30:00+08:00,succeeded

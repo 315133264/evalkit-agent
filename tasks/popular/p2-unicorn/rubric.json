@@ -1,0 +1,39 @@
+{
+  "items": [
+    {
+      "id": "file_ok",
+      "title": "SVG 文件存在",
+      "required": true,
+      "weight": 1,
+      "description": "工作区根目录存在 unicorn.svg。"
+    },
+    {
+      "id": "valid_svg",
+      "title": "合法 SVG",
+      "required": true,
+      "weight": 1,
+      "description": "XML 可解析且根元素是 svg。"
+    },
+    {
+      "id": "viewbox",
+      "title": "viewBox 有效",
+      "required": true,
+      "weight": 1,
+      "description": "viewBox 包含四个正数。"
+    },
+    {
+      "id": "elements",
+      "title": "有足够绘图元素",
+      "required": true,
+      "weight": 1,
+      "description": "至少 8 个形状/文本/组元素。"
+    },
+    {
+      "id": "no_external",
+      "title": "无外部依赖",
+      "required": true,
+      "weight": 1,
+      "description": "不引用外部图片/脚本/字体。"
+    }
+  ]
+}

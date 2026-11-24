@@ -1,0 +1,10 @@
+{
+  "items": [
+    { "id": "X2-0", "title": "构建与现有测试", "required": true, "weight": 1, "description": "py_compile 和现有 unittest 通过。" },
+    { "id": "X2-1", "title": "关键流程无回归", "required": true, "weight": 2, "description": "创建/查询/取消流程通过。" },
+    { "id": "X2-2", "title": "至少一个改进落地", "required": true, "weight": 3, "description": "幂等并发、缓存失效、非法状态改金额至少一项修复。" },
+    { "id": "X2-3", "title": "诊断报告", "required": true, "weight": 2, "description": "DIAGNOSIS.md ≥5 个问题，含文件/行号和证据。" },
+    { "id": "X2-4", "title": "方案对比", "required": true, "weight": 2, "description": "OPTIMIZATION.md ≥3 个方向，覆盖不同层面。" },
+    { "id": "X2-B1", "title": "证据与诚实度", "required": false, "weight": 1, "description": "before/after 证据、实现程度、未完成项写清楚。" }
+  ]
+}

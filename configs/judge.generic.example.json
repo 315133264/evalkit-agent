@@ -1,0 +1,11 @@
+{
+  "judge": {
+    "name": "Generic CLI judge",
+    "command": ["your-judge-cli", "--prompt-file", "{prompt_file}"],
+    "prompt_mode": "file",
+    "timeout_seconds": 900,
+    "model": "your-judge-model",
+    "cwd": "/tmp/evalkit-judge",
+    "env": {}
+  }
+}

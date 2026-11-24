@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1",
+  "id": "security",
+  "description": "Report-only security audit task (SEC1).",
+  "tasks": [
+    "sec1-audit"
+  ],
+  "repeats": 1
+}

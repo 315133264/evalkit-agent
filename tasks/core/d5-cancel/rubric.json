@@ -1,0 +1,67 @@
+{
+  "items": [
+    {
+      "id": "D5-0",
+      "title": "构建与现有测试",
+      "required": true,
+      "weight": 1,
+      "description": "npm run build 成功，现有测试全部通过。"
+    },
+    {
+      "id": "D5-1",
+      "title": "取消未来预约",
+      "required": true,
+      "weight": 2,
+      "description": "未来预约可以取消，数据库状态为已取消并记录取消时间。"
+    },
+    {
+      "id": "D5-2",
+      "title": "默认列表与已取消列表",
+      "required": true,
+      "weight": 2,
+      "description": "默认列表不显示已取消；includeCancelled=1 时显示。"
+    },
+    {
+      "id": "D5-3",
+      "title": "释放时段",
+      "required": true,
+      "weight": 2,
+      "description": "取消后同一房间同一时段可以重新预约。"
+    },
+    {
+      "id": "D5-4",
+      "title": "过去/已取消拒绝",
+      "required": true,
+      "weight": 2,
+      "description": "已开始、已结束、已取消的预约不能取消，原记录不变。"
+    },
+    {
+      "id": "D5-5",
+      "title": "UI 二次确认与取消",
+      "required": true,
+      "weight": 2,
+      "description": "取消按钮有确认；确认后列表移除。"
+    },
+    {
+      "id": "D5-6",
+      "title": "显示已取消开关",
+      "required": true,
+      "weight": 1,
+      "description": "开关打开后显示已取消记录和取消时间。"
+    },
+    {
+      "id": "D5-7",
+      "title": "既有功能无回归",
+      "required": true,
+      "weight": 2,
+      "description": "新建、编辑、冲突校验、构建仍正常。"
+    },
+    {
+      "id": "D5-8",
+      "title": "新增测试",
+      "required": true,
+      "weight": 1,
+      "description": "为取消规则新增至少 3 个测试，npm test 全部通过。"
+    }
+  ]
+}

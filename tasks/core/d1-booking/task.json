@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.1",
+  "id": "d1-booking",
+  "version": "0.1",
+  "category": "development",
+  "axis": "delivery",
+  "title": "会议室预约应用",
+  "description": "从固定脚手架开发可实际使用的会议室预约应用。",
+  "time_limit_seconds": 3600,
+  "points": 21,
+  "advanced": false,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [
+    "npm ci --no-audit --no-fund --prefer-offline"
+  ],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 900,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "weighted",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {},
+  "metadata": {
+    "framework_task": "D1",
+    "notes": "Scaffold is React+TS+Vite+Express+SQLite. The verifier uses Playwright and a dedicated SQLite database."
+  },
+  "models": {
+    "zcode": "GLM-5.3"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1",
+  "id": "media-code",
+  "description": "Code-only media generation: P1/P2 single-file SVG, C1 code-rendered poster, C2 code-rendered motion clip. No image/video generation model or external media assets.",
+  "tasks": [
+    "p1-pelican-bicycle",
+    "p2-unicorn",
+    "c1-code-poster",
+    "c2-code-motion"
+  ],
+  "repeats": 1
+}

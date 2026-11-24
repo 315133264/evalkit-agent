@@ -1,0 +1,74 @@
+{
+  "schema_version": "0.1",
+  "id": "i2-bird",
+  "version": "0.2",
+  "category": "image",
+  "axis": "media",
+  "title": "同一小鸟角色的三场景组图",
+  "description": "生成窗边、海边、树下三张方形组图，保持同一小鸟角色和一只白色咖啡杯。",
+  "time_limit_seconds": 1200,
+  "points": 0,
+  "advanced": true,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 300,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "media",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {
+    "hard_checks": [
+      "window_file",
+      "beach_file",
+      "tree_file",
+      "square",
+      "size"
+    ],
+    "quality_dimensions": [
+      "visual_quality",
+      "consistency"
+    ]
+  },
+  "metadata": {
+    "framework_task": "I2",
+    "notes": "Advanced image consistency; hard checks are files/square/size, character consistency via review. Method may be a generation model, code-rendered frames/animation, ffmpeg, a skill, or an external API; the agent must document the method.",
+    "media_method": "unrestricted",
+    "media_pass_rule": "hard_specs_only"
+  },
+  "models": {
+    "zcode": "GLM-5.3-Flash"
+  },
+  "datasets": {
+    "generation": {
+      "prompt_file": "prompt-generation.md",
+      "metadata": {
+        "method": "image-generation-only",
+        "notes": "Pure image-generation variant: three main visuals must come from an image generation model; code only for crop/resize/format/post."
+      }
+    }
+  }
+}

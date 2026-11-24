@@ -1,0 +1,65 @@
+{
+  "schema_version": "0.1",
+  "id": "x2-open-opt",
+  "version": "0.1",
+  "category": "development",
+  "axis": "maintenance",
+  "title": "开放诊断与优化",
+  "description": "只给问题域，agent 自行诊断订单服务的实现/事务/缓存/架构问题，提方案并实施一个方向。",
+  "time_limit_seconds": 3600,
+  "repeats": 1,
+  "points": 0,
+  "advanced": true,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": [
+          "python3",
+          "verify/verify.py",
+          "--workspace",
+          "{workspace}",
+          "--output",
+          "{output}/verification.json"
+        ],
+        "cwd": "task",
+        "timeout_seconds": 600,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "weighted",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {},
+  "models": {
+    "zcode": "GLM-5.3"
+  },
+  "reasoning_effort": {
+    "zcode": "max"
+  },
+  "metadata": {
+    "framework_task": "X2",
+    "judge_profile": "open_opt",
+    "notes": "Open diagnosis: only problem areas, no bug list; agent finds issues, proposes options, implements one."
+  },
+  "datasets": {
+    "hard": {
+      "prompt_file": "prompt-hard.md",
+      "metadata": {
+        "difficulty": "hard",
+        "notes": "Require all three fixes, 8 diagnosis issues, 5 optimization directions."
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1",
+  "id": "smoke",
+  "description": "Harness smoke suite: one development, one image, one video task.",
+  "tasks": [
+    "dev-smoke",
+    "image-smoke",
+    "video-smoke"
+  ],
+  "repeats": 1
+}

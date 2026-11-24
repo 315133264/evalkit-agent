@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.1",
+  "id": "data1-pipeline",
+  "version": "0.1",
+  "category": "development",
+  "axis": "maintenance",
+  "title": "事件管道 Schema 演进与回填",
+  "description": "v1→v2 schema、去重回填、摄取/回填幂等和报表一致性。",
+  "time_limit_seconds": 3600,
+  "repeats": 1,
+  "points": 0,
+  "advanced": true,
+  "media_floor": false,
+  "scored_only": false,
+  "prompt_file": "prompt.md",
+  "fixtures_dir": "fixtures",
+  "setup": [],
+  "verification": {
+    "mode": "command",
+    "commands": [
+      {
+        "name": "acceptance",
+        "command": ["python3", "verify/verify.py", "--workspace", "{workspace}", "--output", "{output}/verification.json"],
+        "cwd": "task",
+        "timeout_seconds": 600,
+        "result_file": "{output}/verification.json"
+      }
+    ]
+  },
+  "scoring": {
+    "strategy": "weighted",
+    "rubric_file": "rubric.json",
+    "pass_rule": "all_required",
+    "threshold": null,
+    "custom_scorer": null
+  },
+  "media": {},
+  "models": { "zcode": "GLM-5.3" },
+  "reasoning_effort": { "zcode": "max" },
+  "metadata": {
+    "framework_task": "DATA1",
+    "judge_profile": "development",
+    "notes": "Schema evolution, dedupe, backfill, ingest/backfill idempotency, report."
+  }
+}
