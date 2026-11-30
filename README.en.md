@@ -122,3 +122,7 @@ One pass with four candidates produces 36 task runs. The original plan budgets a
 9. Generate the capability matrix, six-axis profiles, and decision notes. Report media delivery requirements and subjective quality separately.
 
 The first round used each candidate's configured generation backend. Runs that standardize on a shared backend belong to a separate comparison group.
+
+## License
+
+The MIT License covers this project's original code, documentation, and task packs. Anyone may use, modify, and distribute them, including commercially. Copies of the work or a substantial portion of it must include the copyright and permission notices. Third-party components and assets are subject to their respective terms. [Full license text](LICENSE)

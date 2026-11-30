@@ -74,7 +74,7 @@ ln -s "$PWD/skills/evalkit" ~/.agents/skills/evalkit
 
 ## 开源前检查
 
-- [ ] 选择 LICENSE（当前仓库未声明）
+- [x] 已采用 [MIT 许可证](../../../LICENSE)
 - [ ] 移除私有路径/token/账号信息
 - [ ] 检查 `configs/agents.json` 是否包含本机私有命令
 - [ ] 检查任务 fixtures 是否有版权/隐私数据
